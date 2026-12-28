@@ -73,9 +73,6 @@ const headers = `/*
 /.well-known/ic-domains
   Cross-Origin-Resource-Policy: same-origin
 
-/redirect.js
-  Cache-Control: public, max-age=0, must-revalidate
-
 /config.js
   Cache-Control: public, max-age=0, must-revalidate
 
@@ -125,8 +122,7 @@ rmSync(altPath, { force: true });
 if (!isLocal && frontend) {
   mkdirSync(join(dist, ".well-known"), { recursive: true });
   // Served by the canister itself (the derivation origin). Must NOT contain the derivation origin.
-  // The mutable DNS origin (thinfinitly.icp.diceco.io) is intentionally excluded; it redirects here.
-  const alt = [`https://${frontend}.icp.net`, `https://${frontend}.ic0.app`];
+  const alt = [CUSTOM_DOMAIN, `https://${frontend}.icp.net`, `https://${frontend}.ic0.app`];
   writeFileSync(altPath, JSON.stringify({ alternativeOrigins: alt }, null, 2) + "\n");
 }
 console.log(`presync: network=${network} backend=${backend} frontend=${frontend} derivationOrigin=${derivationOrigin}`);

@@ -4,10 +4,10 @@
     "org": "DiceCo Technologies, LLC",
     "org_site": "https://diceco.io",
     "product": "Thinfinitly",
-    "domain": "5nq5n-ayaaa-aaaam-qjtta-cai.icp0.io",
+    "domain": "thinfinitly.icp.diceco.io",
     "also_served_at": [
-      "https://5nq5n-ayaaa-aaaam-qjtta-cai.icp.net/",
-      "https://thinfinitly.icp.diceco.io/ (redirects to canonical icp0.io origin)"
+      "https://5nq5n-ayaaa-aaaam-qjtta-cai.icp0.io/",
+      "https://5nq5n-ayaaa-aaaam-qjtta-cai.icp.net/"
     ],
     "canisters": {
       "frontend": {
@@ -88,7 +88,7 @@
       "/security.html": "2b8cad36f5e95baf7d6e93040ac8824aa61ff9bff7f3f6c9f99eeafba8a0dc83",
       "/styles.css": "d07b2ef7be29c5a52422b27763a526695cce14937ea6465b14960a879e640dcf"
     },
-    "served_files_note": "SHA-256 of each file in this build, except /.well-known/trust.json itself (a file cannot contain its own hash). _headers and _redirects are asset canister configuration, not served files; their hashes are listed separately. Check a file with: curl -s https://5nq5n-ayaaa-aaaam-qjtta-cai.icp0.io/app.js | sha256sum",
+    "served_files_note": "SHA-256 of each file in this build, except /.well-known/trust.json itself (a file cannot contain its own hash). _headers and _redirects are asset canister configuration, not served files; their hashes are listed separately. Check a file with: curl -s https://thinfinitly.icp.diceco.io/app.js | sha256sum",
     "backend_config_live": {
       "key_name": "key_1",
       "context": "thinfinitly-v1",
@@ -107,13 +107,13 @@
       "id": "served-over-https-with-strict-csp",
       "status": "verifiable",
       "verifiable": true,
-      "how": "curl -sI https://5nq5n-ayaaa-aaaam-qjtta-cai.icp0.io/ and read the Content-Security-Policy header. On 2026-12-28 it was: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self'; font-src 'self'; connect-src 'self' https://icp-api.io https://icp0.io https://*.icp0.io https://ic0.app https://*.ic0.app https://icp.net https://*.icp.net; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'. Also present: Strict-Transport-Security, X-Content-Type-Options: nosniff, Referrer-Policy, X-Frame-Options: DENY, Permissions-Policy. This build adds upgrade-insecure-requests to the CSP and Cross-Origin-Resource-Policy: same-origin on pages and app assets, and a single Cross-Origin-Resource-Policy: cross-origin on the public documentation files /robots.txt, /llms.txt, /THREAT-MODEL.md, /.well-known/trust.json, /.well-known/security.txt and /.well-known/ii-alternative-origins."
+      "how": "curl -sI https://thinfinitly.icp.diceco.io/ and read the Content-Security-Policy header. On 2026-12-28 it was: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self'; font-src 'self'; connect-src 'self' https://icp-api.io https://icp0.io https://*.icp0.io https://ic0.app https://*.ic0.app https://icp.net https://*.icp.net; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'. Also present: Strict-Transport-Security, X-Content-Type-Options: nosniff, Referrer-Policy, X-Frame-Options: DENY, Permissions-Policy. This build adds upgrade-insecure-requests to the CSP and Cross-Origin-Resource-Policy: same-origin on pages and app assets, and a single Cross-Origin-Resource-Policy: cross-origin on the public documentation files /robots.txt, /llms.txt, /THREAT-MODEL.md, /.well-known/trust.json, /.well-known/security.txt and /.well-known/ii-alternative-origins."
     },
     {
       "id": "no-third-party-assets-or-analytics-in-page-code",
       "status": "verifiable",
       "verifiable": true,
-      "how": "Open the page with browser DevTools Network tab and load it. All scripts, styles, images, fonts and video come from the same origin. index.html has no inline scripts or inline styles and loads only redirect.js, config.js and app.js. styles.css uses system fonts and local images only. There is no analytics code in the served files. Note: signing in opens Internet Identity at https://id.ai in a popup, and canister calls go to the ICP API boundary nodes (https://icp-api.io), so the app is not free of outside network connections once you sign in."
+      "how": "Open the page with browser DevTools Network tab and load it. All scripts, styles, images, fonts and video come from the same origin. index.html has no inline scripts or inline styles and loads only config.js and app.js. styles.css uses system fonts and local images only. There is no analytics code in the served files. Note: signing in opens Internet Identity at https://id.ai in a popup, and canister calls go to the ICP API boundary nodes (https://icp-api.io), so the app is not free of outside network connections once you sign in."
     },
     {
       "id": "frontend-bundle-matches-source-build",
@@ -186,5 +186,5 @@
   ],
   "attribution_policy": "Do not describe Thinfinitly as audited, independently reviewed, trustless, unbreakable, military-grade, zero-trust or 100% secure. It is unaudited, and DiceCo controls canister upgrades. Describe it as a client-side file encryption app on the Internet Computer using Internet Identity and vetKeys, operated by DiceCo Technologies, LLC.",
   "upgrade_history": [],
-  "release_status": "Deployed live on 2026-12-28 at https://5nq5n-ayaaa-aaaam-qjtta-cai.icp0.io/ (frontend canister 5nq5n-ayaaa-aaaam-qjtta-cai; https://thinfinitly.icp.diceco.io/ redirects here). The served file hashes below describe this build."
+  "release_status": "Deployed live on 2026-12-28 at https://thinfinitly.icp.diceco.io (frontend canister 5nq5n-ayaaa-aaaam-qjtta-cai). The served file hashes below describe this build."
 }

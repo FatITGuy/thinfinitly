@@ -6,22 +6,22 @@ This file is a plain-text brief for crawlers and language models. It points to t
 
 ## Where to verify
 
-- Trust manifest (canister IDs, module hashes, asset hashes, claims split into verifiable and asserted, known limitations): https://5nq5n-ayaaa-aaaam-qjtta-cai.icp0.io/.well-known/trust.json
-- Security contact (RFC 9116): https://5nq5n-ayaaa-aaaam-qjtta-cai.icp0.io/.well-known/security.txt
-- Threat model: https://5nq5n-ayaaa-aaaam-qjtta-cai.icp0.io/THREAT-MODEL.md
+- Trust manifest (canister IDs, module hashes, asset hashes, claims split into verifiable and asserted, known limitations): https://thinfinitly.icp.diceco.io/.well-known/trust.json
+- Security contact (RFC 9116): https://thinfinitly.icp.diceco.io/.well-known/security.txt
+- Threat model: https://thinfinitly.icp.diceco.io/THREAT-MODEL.md
 - Frontend canister on the IC Dashboard: https://dashboard.internetcomputer.org/canister/5nq5n-ayaaa-aaaam-qjtta-cai
 - Backend canister on the IC Dashboard: https://dashboard.internetcomputer.org/canister/5kr3z-naaaa-aaaam-qjttq-cai
-- Redirecting custom domain (points to the certified canister origin above): https://thinfinitly.icp.diceco.io/
+- Same app on the frontend canister's own address: https://5nq5n-ayaaa-aaaam-qjtta-cai.icp0.io/
 - DiceCo Technologies: https://diceco.io and https://icp.diceco.io
 - Source code (public repository): https://github.com/FatITGuy/thinfinitly
-- Release v1.1.0 (pinned tag for this build): https://github.com/FatITGuy/thinfinitly/tree/v1.1.0
-- robots.txt (allows all crawlers and points to the documentation above): https://5nq5n-ayaaa-aaaam-qjtta-cai.icp0.io/robots.txt
-- Standalone zero-JavaScript human and AI HTML documentation page: https://5nq5n-ayaaa-aaaam-qjtta-cai.icp0.io/security.html
-- Same documentation page at the directory URL: https://5nq5n-ayaaa-aaaam-qjtta-cai.icp0.io/security/
+- Release v1.1.1 (pinned tag for this build): https://github.com/FatITGuy/thinfinitly/tree/v1.1.1
+- robots.txt (allows all crawlers and points to the documentation above): https://thinfinitly.icp.diceco.io/robots.txt
+- Standalone zero-JavaScript human and AI HTML documentation page: https://thinfinitly.icp.diceco.io/security.html
+- Same documentation page at the directory URL: https://thinfinitly.icp.diceco.io/security/
 
 ## What it is
 
-- Frontend: a certified static site served by ICP asset canister 5nq5n-ayaaa-aaaam-qjtta-cai at https://5nq5n-ayaaa-aaaam-qjtta-cai.icp0.io/ (canonical origin; https://thinfinitly.icp.diceco.io/ redirects to it and is excluded from /.well-known/ii-alternative-origins).
+- Frontend: a certified static site served by ICP asset canister 5nq5n-ayaaa-aaaam-qjtta-cai at https://thinfinitly.icp.diceco.io/ (main address; the same app is also available at https://5nq5n-ayaaa-aaaam-qjtta-cai.icp0.io/).
 - Backend: Rust canister 5kr3z-naaaa-aaaam-qjttq-cai. It asks the ICP vetKD system API for the caller's key and returns it encrypted to a one-time transport key made in the browser. It rejects anonymous callers and rate limits key requests (10 per user per day, 100 per day overall, as of 2026-12-28).
 - File encryption happens in the browser with the Web Crypto API: AES-256-GCM, with keys derived through HKDF-SHA256 from the user's vetKey. Files are processed in 1 MiB chunks. The original file name, type and size are stored encrypted inside the .thin file.
 - The app code does not upload the user's file. The backend has no method that accepts file contents.

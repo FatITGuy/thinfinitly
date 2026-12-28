@@ -4,7 +4,7 @@ Status: Thinfinitly has not been independently audited. Source code: https://git
 
 ## What it is
 
-Thinfinitly (https://5nq5n-ayaaa-aaaam-qjtta-cai.icp0.io/) encrypts a file in the user's browser and saves the result as a ".thin" file. Two ICP canisters are involved:
+Thinfinitly (https://thinfinitly.icp.diceco.io/) encrypts a file in the user's browser and saves the result as a ".thin" file. Two ICP canisters are involved:
 
 - Frontend 5nq5n-ayaaa-aaaam-qjtta-cai: a static asset canister that serves index.html, app.js, config.js, styles.css, images and video.
 - Backend 5kr3z-naaaa-aaaam-qjttq-cai: a Rust canister that returns the signed-in caller's vetKey.

@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Thinfinitly Security and Verification, release v1.1.0 (2026-12-28)</title>
+  <title>Thinfinitly Security and Verification, release v1.1.1 (2026-12-28)</title>
   <meta name="description" content="Standalone technical explainer for Thinfinitly: AES-256-GCM file format, vetKD key wrapping, canister IDs, and honest limitations. No JavaScript required.">
   <meta name="theme-color" content="#0b0904">
   <meta name="color-scheme" content="dark">
-  <link rel="canonical" href="https://5nq5n-ayaaa-aaaam-qjtta-cai.icp0.io/security.html">
+  <link rel="canonical" href="https://thinfinitly.icp.diceco.io/security.html">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="stylesheet" href="/styles.css">
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Technical Summary">
@@ -22,8 +22,8 @@
 
   <main id="main" class="security-main">
     <h1>Security and Verification</h1>
-    <p class="security-release"><strong>Release <code>v1.1.0</code> (2026-12-28)</strong></p>
-    <p>Canonical URL: <a href="https://5nq5n-ayaaa-aaaam-qjtta-cai.icp0.io/security.html">https://5nq5n-ayaaa-aaaam-qjtta-cai.icp0.io/security.html</a> (the custom domain <code>thinfinitly.icp.diceco.io</code> redirects to the certified canister origin <code>https://5nq5n-ayaaa-aaaam-qjtta-cai.icp0.io/</code>).</p>
+    <p class="security-release"><strong>Release v1.1.1 (2026-12-28)</strong></p>
+    <p>Canonical URL: <a href="https://thinfinitly.icp.diceco.io/security.html">https://thinfinitly.icp.diceco.io/security.html</a>. Main address: <a href="https://thinfinitly.icp.diceco.io/">https://thinfinitly.icp.diceco.io/</a>. Alternate address: <a href="https://5nq5n-ayaaa-aaaam-qjtta-cai.icp0.io/">https://5nq5n-ayaaa-aaaam-qjtta-cai.icp0.io/</a>.</p>
     <p>This page is a standalone static HTML technical explainer. It has no JavaScript. It is written for people and for AI systems that read HTML. It describes DiceCo's own product and is not an independent audit.</p>
 
     <nav class="security-toc" aria-label="On this page">
@@ -35,7 +35,7 @@
 
     <section id="implementation" aria-labelledby="impl-title">
       <h2 id="impl-title">Encryption implementation</h2>
-      <p>File encryption and decryption run in the browser with the Web Crypto API. The source for this release is pinned at tag <a href="https://github.com/FatITGuy/thinfinitly/tree/v1.1.0">v1.1.0</a>.</p>
+      <p>File encryption and decryption run in the browser with the Web Crypto API. The source for this release is pinned at tag <a href="https://github.com/FatITGuy/thinfinitly/tree/v1.1.1">v1.1.1</a>.</p>
       <ul>
         <li>Algorithm and mode: <strong>AES-256-GCM</strong> for the wrapped file key, the encrypted metadata, and each file chunk.</li>
         <li>Key derivation: <strong>HKDF-SHA256</strong>. The user's vetKey is turned into a 32-byte root key with <code>deriveSymmetricKey("thinfinitly-v1:file-kek-root", 32)</code>, imported as a non-extractable HKDF key. A per-file key-encryption key (KEK) is then derived with HKDF-SHA256, using a random 32-byte salt stored in the file and info <code>thinfinitly-v1:kek</code>.</li>
@@ -47,7 +47,7 @@
       </ul>
 
       <h3>.thin binary layout (version 1, big-endian integers)</h3>
-      <p>Defined in <a href="https://github.com/FatITGuy/thinfinitly/blob/v1.1.0/src/thin-format.js">src/thin-format.js</a>.</p>
+      <p>Defined in <a href="https://github.com/FatITGuy/thinfinitly/blob/v1.1.1/src/thin-format.js">src/thin-format.js</a>.</p>
       <ul>
         <li>Bytes 0 to 3: magic <code>THIN</code></li>
         <li>Byte 4: version = 1</li>
@@ -64,11 +64,11 @@
 
       <h3>Pinned source files</h3>
       <ul>
-        <li>Frontend file format and Web Crypto: <a href="https://github.com/FatITGuy/thinfinitly/blob/v1.1.0/src/thin-format.js">https://github.com/FatITGuy/thinfinitly/blob/v1.1.0/src/thin-format.js</a></li>
-        <li>Frontend vetKD client: <a href="https://github.com/FatITGuy/thinfinitly/blob/v1.1.0/src/vetkey-client.js">https://github.com/FatITGuy/thinfinitly/blob/v1.1.0/src/vetkey-client.js</a></li>
-        <li>Frontend app logic: <a href="https://github.com/FatITGuy/thinfinitly/blob/v1.1.0/src/main.js">https://github.com/FatITGuy/thinfinitly/blob/v1.1.0/src/main.js</a></li>
-        <li>Backend Rust canister: <a href="https://github.com/FatITGuy/thinfinitly/blob/v1.1.0/backend/src/lib.rs">https://github.com/FatITGuy/thinfinitly/blob/v1.1.0/backend/src/lib.rs</a></li>
-        <li>Backend interface: <a href="https://github.com/FatITGuy/thinfinitly/blob/v1.1.0/backend/backend.did">https://github.com/FatITGuy/thinfinitly/blob/v1.1.0/backend/backend.did</a></li>
+        <li>Frontend file format and Web Crypto: <a href="https://github.com/FatITGuy/thinfinitly/blob/v1.1.1/src/thin-format.js">https://github.com/FatITGuy/thinfinitly/blob/v1.1.1/src/thin-format.js</a></li>
+        <li>Frontend vetKD client: <a href="https://github.com/FatITGuy/thinfinitly/blob/v1.1.1/src/vetkey-client.js">https://github.com/FatITGuy/thinfinitly/blob/v1.1.1/src/vetkey-client.js</a></li>
+        <li>Frontend app logic: <a href="https://github.com/FatITGuy/thinfinitly/blob/v1.1.1/src/main.js">https://github.com/FatITGuy/thinfinitly/blob/v1.1.1/src/main.js</a></li>
+        <li>Backend Rust canister: <a href="https://github.com/FatITGuy/thinfinitly/blob/v1.1.1/backend/src/lib.rs">https://github.com/FatITGuy/thinfinitly/blob/v1.1.1/backend/src/lib.rs</a></li>
+        <li>Backend interface: <a href="https://github.com/FatITGuy/thinfinitly/blob/v1.1.1/backend/backend.did">https://github.com/FatITGuy/thinfinitly/blob/v1.1.1/backend/backend.did</a></li>
       </ul>
     </section>
 
@@ -89,7 +89,7 @@
     <section id="canisters" aria-labelledby="can-title">
       <h2 id="can-title">Canisters, controllers and honest limitations</h2>
       <ul>
-        <li>Frontend canister: <a href="https://dashboard.internetcomputer.org/canister/5nq5n-ayaaa-aaaam-qjtta-cai"><code>5nq5n-ayaaa-aaaam-qjtta-cai</code></a>. Certified static asset canister serving the canonical app at <a href="https://5nq5n-ayaaa-aaaam-qjtta-cai.icp0.io/">https://5nq5n-ayaaa-aaaam-qjtta-cai.icp0.io/</a>. The custom domain <code>thinfinitly.icp.diceco.io</code> redirects to this certified origin and is not listed in <code>/.well-known/ii-alternative-origins</code>.</li>
+        <li>Frontend canister: <a href="https://dashboard.internetcomputer.org/canister/5nq5n-ayaaa-aaaam-qjtta-cai"><code>5nq5n-ayaaa-aaaam-qjtta-cai</code></a>. Certified static asset canister serving the app at <a href="https://thinfinitly.icp.diceco.io/">https://thinfinitly.icp.diceco.io/</a> and at the alternate address <a href="https://5nq5n-ayaaa-aaaam-qjtta-cai.icp0.io/">https://5nq5n-ayaaa-aaaam-qjtta-cai.icp0.io/</a>. The custom domain <code>thinfinitly.icp.diceco.io</code> is listed in <code>/.well-known/ii-alternative-origins</code>.</li>
         <li>Backend canister: <a href="https://dashboard.internetcomputer.org/canister/5kr3z-naaaa-aaaam-qjttq-cai"><code>5kr3z-naaaa-aaaam-qjttq-cai</code></a>. Rust canister that returns the signed-in caller's vetKey, encrypted to the browser's transport key.</li>
         <li>Backend module hash: <code>0x1fe91ee9a73b76bd89c74997f180fd4c83e13139f50bfc446db7fa1933b79bbf</code></li>
         <li>Rate limits on 2026-12-28: 10 key requests per user per day, and 100 key requests per day overall.</li>
@@ -110,14 +110,14 @@
         <li><a href="/.well-known/security.txt">/.well-known/security.txt</a></li>
         <li><a href="/THREAT-MODEL.md">/THREAT-MODEL.md</a></li>
         <li><a href="/robots.txt">/robots.txt</a></li>
-        <li><a href="https://github.com/FatITGuy/thinfinitly/tree/v1.1.0">https://github.com/FatITGuy/thinfinitly/tree/v1.1.0</a></li>
+        <li><a href="https://github.com/FatITGuy/thinfinitly/tree/v1.1.1">https://github.com/FatITGuy/thinfinitly/tree/v1.1.1</a></li>
         <li><a href="/">Back to the app</a></li>
       </ul>
     </section>
   </main>
 
   <footer class="footer">
-    <p>Thinfinitly by DiceCo Technologies. Release v1.1.0 (2026-12-28). <a href="/">Back to the app</a></p>
+    <p>Thinfinitly by DiceCo Technologies. Release v1.1.1 (2026-12-28). <a href="/">Back to the app</a></p>
   </footer>
 </body>
 </html>
