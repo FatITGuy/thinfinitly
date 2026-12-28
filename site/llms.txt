@@ -13,7 +13,9 @@ This file is a plain-text brief for crawlers and language models. It points to t
 - Backend canister on the IC Dashboard: https://dashboard.internetcomputer.org/canister/5kr3z-naaaa-aaaam-qjttq-cai
 - Same app on the frontend canister's own address: https://5nq5n-ayaaa-aaaam-qjtta-cai.icp0.io/
 - DiceCo Technologies: https://diceco.io and https://icp.diceco.io
-- Source code (public repository, branch main): https://github.com/FatITGuy/thinfinitly
+- Source code (public repository): https://github.com/FatITGuy/thinfinitly
+- Release v1.0.1 (pinned tag for this build): https://github.com/FatITGuy/thinfinitly/tree/v1.0.1
+- robots.txt (allows all crawlers and points to the documentation above): https://thinfinitly.icp.diceco.io/robots.txt
 
 ## What it is
 

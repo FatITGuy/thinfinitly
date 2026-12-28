@@ -11,6 +11,8 @@
   <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <link rel="stylesheet" href="styles.css">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Technical Summary">
+  <link rel="describedby" type="application/json" href="/.well-known/trust.json">
   <script src="config.js" defer></script>
   <script src="app.js" defer></script>
 </head>
@@ -100,7 +102,7 @@
 
     <section class="warning" aria-labelledby="warn-title">
       <h2 id="warn-title">Heads up</h2>
-      <p>A locked file can only be opened with the <b>same Internet Identity</b> that locked it. If you lose your Internet Identity, <b>nobody can open your locked files again, not even us.</b> Add a backup passkey or a recovery phrase in Internet Identity to stay safe.</p>
+      <p>A locked file can only be opened with the <b>same Internet Identity</b> that locked it. If you lose your Internet Identity, <b>you cannot derive the key to unlock those files again. We do not store your passphrase, your file keys, or a recovery backdoor.</b> Add a backup passkey or a recovery phrase in Internet Identity to stay safe.</p>
     </section>
 
     <section class="how" aria-labelledby="how-title">
@@ -123,6 +125,13 @@
       <span>Built with <span class="heart" aria-hidden="true">♥</span><span class="sr-only">love</span> by <strong>DiceCo Technologies</strong> so everyone can keep their files private, simply.</span>
     </div>
     <p>Thinfinitly is the everyday version of InfinitLy Secured Storage · Runs on The Internet Computer · <a href="https://icp.diceco.io" rel="noopener">More DiceCo on-chain apps</a></p>
+    <nav class="foot-verify" aria-label="Security and Verification">
+      <span class="foot-verify-label">Security &amp; Verification</span>
+      <a href="/THREAT-MODEL.md">Threat Model</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="/.well-known/trust.json">Verification Manifest</a>
+      <a href="https://github.com/FatITGuy/thinfinitly" rel="noopener">Source on GitHub</a>
+    </nav>
     <p class="muted small">© 2026 DiceCo Technologies · Files are encrypted in your browser.</p>
   </footer>
 </body>

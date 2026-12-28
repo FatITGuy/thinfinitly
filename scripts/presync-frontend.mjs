@@ -64,19 +64,10 @@ const headers = `/*
 /*.css
   Cross-Origin-Resource-Policy: same-origin
 
-/*.txt
-  Cross-Origin-Resource-Policy: same-origin
-
-/*.md
-  Cross-Origin-Resource-Policy: same-origin
-
 /*.ico
   Cross-Origin-Resource-Policy: same-origin
 
 /*.png
-  Cross-Origin-Resource-Policy: same-origin
-
-/.well-known/trust.json
   Cross-Origin-Resource-Policy: same-origin
 
 /.well-known/ic-domains
@@ -90,15 +81,26 @@ const headers = `/*
 
 /llms.txt
   Content-Type: text/plain; charset=utf-8
+  Cross-Origin-Resource-Policy: cross-origin
+
+/robots.txt
+  Content-Type: text/plain; charset=utf-8
+  Cross-Origin-Resource-Policy: cross-origin
 
 /THREAT-MODEL.md
   Content-Type: text/markdown; charset=utf-8
+  Cross-Origin-Resource-Policy: cross-origin
 
 /.well-known/security.txt
   Content-Type: text/plain; charset=utf-8
+  Cross-Origin-Resource-Policy: cross-origin
 
 /.well-known/trust.json
   Content-Type: application/json
+  Cross-Origin-Resource-Policy: cross-origin
+
+/app.js.LEGAL.txt
+  Cross-Origin-Resource-Policy: same-origin
 
 /img/*
   Cache-Control: public, max-age=86400
