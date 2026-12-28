@@ -51,12 +51,36 @@ const headers = `/*
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
   Cross-Origin-Opener-Policy: unsafe-none
-  Cross-Origin-Resource-Policy: same-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
   Content-Security-Policy: ${csp}
 
 /*.html
   Cache-Control: public, max-age=0, must-revalidate
+  Cross-Origin-Resource-Policy: same-origin
+
+/*.js
+  Cross-Origin-Resource-Policy: same-origin
+
+/*.css
+  Cross-Origin-Resource-Policy: same-origin
+
+/*.txt
+  Cross-Origin-Resource-Policy: same-origin
+
+/*.md
+  Cross-Origin-Resource-Policy: same-origin
+
+/*.ico
+  Cross-Origin-Resource-Policy: same-origin
+
+/*.png
+  Cross-Origin-Resource-Policy: same-origin
+
+/.well-known/trust.json
+  Cross-Origin-Resource-Policy: same-origin
+
+/.well-known/ic-domains
+  Cross-Origin-Resource-Policy: same-origin
 
 /config.js
   Cache-Control: public, max-age=0, must-revalidate
@@ -78,9 +102,11 @@ const headers = `/*
 
 /img/*
   Cache-Control: public, max-age=86400
+  Cross-Origin-Resource-Policy: same-origin
 
 /media/*
   Cache-Control: public, max-age=604800
+  Cross-Origin-Resource-Policy: same-origin
 
 /.well-known/ii-alternative-origins
   Content-Type: application/json

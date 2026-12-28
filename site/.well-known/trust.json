@@ -90,7 +90,7 @@
     "source_branch": "main",
     "source_commit_note": "No commit hash is pinned here, because this file is part of the repository and cannot contain the hash of the commit that includes it. Use the commit history on the main branch.",
     "asset_canister_config_sha256": {
-      "/_headers": "350a6abed535d3d7aa86cdbaba767d04fb1a33eaf0e7fcea3ca833b7ed4fb762",
+      "/_headers": "f1f6a67f3c6632ad1ded81c83aff78cc8fa5ffbb2eeeca6ab6fe53038e44f8d7",
       "/_redirects": "64a269bbfb4ac8bf6234824241f6ddbdadfebe71ae887f3ebccda98537510161"
     }
   },
