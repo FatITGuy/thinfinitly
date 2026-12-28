@@ -178,5 +178,5 @@
   ],
   "attribution_policy": "Do not describe Thinfinitly as audited, independently reviewed, trustless, unbreakable, military-grade, zero-trust or 100% secure. It is unaudited, and DiceCo controls canister upgrades. Describe it as a client-side file encryption app on the Internet Computer using Internet Identity and vetKeys, operated by DiceCo Technologies, LLC.",
   "upgrade_history": [],
-  "release_status": "Prepared in the source repository on 2026-12-28. The served file hashes below describe this build. Until this build is deployed, the live site still serves the previous build."
+  "release_status": "Deployed live on 2026-12-28 at https://thinfinitly.icp.diceco.io (frontend canister 5nq5n-ayaaa-aaaam-qjtta-cai). The served file hashes below describe this build."
 }
