@@ -1,0 +1,5 @@
+# Missing images/media get an honest 404 instead of the home page
+/img/*    /404.html  404
+/media/*  /404.html  404
+# Any other unknown path: show the not-found page
+/*        /404.html  404

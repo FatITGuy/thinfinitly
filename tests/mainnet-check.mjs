@@ -1,0 +1,12 @@
+import { HttpAgent, AnonymousIdentity } from "@dfinity/agent";
+import { Principal } from "@dfinity/principal";
+import { MasterPublicKey, DerivedPublicKey } from "@dfinity/vetkeys";
+import { backendActor } from "/workspace/thinfinitly-icp/src/vetkey-client.js";
+const B = "5kr3z-naaaa-aaaam-qjttq-cai";
+const actor = backendActor(await HttpAgent.create({ host: "https://icp-api.io", identity: new AnonymousIdentity() }), B);
+const r = await actor.public_key();
+const got = DerivedPublicKey.deserialize(new Uint8Array(r.Ok)).publicKeyBytes();
+const exp = MasterPublicKey.productionKey("key_1").deriveCanisterKey(Principal.fromText(B).toUint8Array()).deriveSubKey(new TextEncoder().encode("thinfinitly-v1")).publicKeyBytes();
+console.log("public key matches mainnet key_1:", got.length === exp.length && got.every((v, i) => v === exp[i]));
+const u = await actor.my_usage(); console.log("anonymous usage query ok, limit", u.limit_per_day);
+const d = await actor.derive_my_key(new Uint8Array(48)); console.log("anonymous derive:", JSON.stringify(d));

@@ -1,0 +1,32 @@
+# dependencies and build output
+node_modules/
+dist/
+backend/target/
+backend/*.wasm
+target/
+
+# icp-cli local state and caches
+.icp/
+
+# drafts and scratch
+trust-drafts/
+*.bak
+*.tmp
+*.log
+
+# secrets and keys
+.env
+.env*
+*.pem
+*.key
+*.p12
+*.pfx
+*.seed
+identity*.json
+secrets/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

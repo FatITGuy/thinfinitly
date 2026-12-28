@@ -1,0 +1,50 @@
+# Thinfinitly (thinfinitly.icp.diceco.io): lock any file so only you can open it.
+# frontend = static site (certified assets); backend = small Rust canister that hands out
+# per-user vetKeys (rate limited, anonymous rejected).
+#
+# Local:   icp network start -d && icp deploy -e local     (local II at http://id.ai.localhost:8000)
+# Mainnet: icp deploy -e production                        (see DEPLOY.md first! uses key_1)
+canisters:
+  - name: frontend
+    recipe:
+      type: "@dfinity/static-site@v0.4.3"
+      configuration:
+        build:
+          - node scripts/build-frontend.mjs
+        presync:
+          - node scripts/presync-frontend.mjs
+        dir: dist
+
+  - name: backend
+    build:
+      steps:
+        - type: script
+          commands:
+            - ./scripts/build-backend.sh
+    # Safe default for ANY mainnet environment (incl. the implicit "ic"): the production vetKD key.
+    init_args: "(opt record { key_name = \"key_1\"; daily_limit_per_user = 10 : nat32; daily_limit_global = 100 : nat32 })"
+
+networks:
+  - name: local
+    mode: managed
+    ii: true
+
+environments:
+  # Local test network: the test vetKD key, looser limits for testing.
+  - name: local
+    network: local
+    init_args:
+      backend: "(opt record { key_name = \"test_key_1\"; daily_limit_per_user = 20 : nat32; daily_limit_global = 500 : nat32 })"
+
+  - name: production
+    network: ic
+    canisters: [frontend, backend]
+    settings:
+      backend:
+        freezing_threshold: 30d
+      frontend:
+        freezing_threshold: 30d
+    init_args:
+      # key_1 = production vetKD key (~26.15B cycles per derivation).
+      # Per-user 10/day; global 100/day caps worst-case vetKD spend at ~2.6T cycles/day (~$3.60). Raise once usage is known.
+      backend: "(opt record { key_name = \"key_1\"; daily_limit_per_user = 10 : nat32; daily_limit_global = 100 : nat32 })"

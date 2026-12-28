@@ -1,0 +1,182 @@
+{
+  "schema": "diceco-trust-manifest/v1",
+  "subject": {
+    "org": "DiceCo Technologies, LLC",
+    "org_site": "https://diceco.io",
+    "product": "Thinfinitly",
+    "domain": "thinfinitly.icp.diceco.io",
+    "also_served_at": [
+      "https://5nq5n-ayaaa-aaaam-qjtta-cai.icp0.io/",
+      "https://5nq5n-ayaaa-aaaam-qjtta-cai.icp.net/"
+    ],
+    "canisters": {
+      "frontend": {
+        "id": "5nq5n-ayaaa-aaaam-qjtta-cai",
+        "role": "Static site (asset canister, @dfinity/static-site v0.4.3) that serves the HTML, CSS, JavaScript, images and video.",
+        "dashboard": "https://dashboard.internetcomputer.org/canister/5nq5n-ayaaa-aaaam-qjtta-cai"
+      },
+      "backend": {
+        "id": "5kr3z-naaaa-aaaam-qjttq-cai",
+        "role": "Rust canister that returns the signed-in caller's vetKey, encrypted to a one-time transport key from the browser.",
+        "dashboard": "https://dashboard.internetcomputer.org/canister/5kr3z-naaaa-aaaam-qjttq-cai"
+      }
+    }
+  },
+  "verified_on": "2026-12-28",
+  "verification_method": "Read-only checks on 2026-12-28: icp canister status on mainnet, HTTP GET of every served file, DNS lookup of the custom domain, read-only query calls to backend config() and stats(), and a local frontend build from this repository (node scripts/build-frontend.mjs, then scripts/presync-frontend.mjs with ICP_CLI_NETWORK=ic and the two canister IDs).",
+  "artifacts": {
+    "frontend_module_hash": "0x6eb732ce269c9ea5f1fdefb6011be68d4e332464df4a05bfed3b211aed1f4026",
+    "frontend_module_hash_note": "This is the hash of the asset canister's own WebAssembly module (the static-site software). It does not cover the site files stored in the canister. Site files can be changed by a controller without changing this hash. To check the site files, compare the SHA-256 hashes below.",
+    "backend_module_hash": "0x1fe91ee9a73b76bd89c74997f180fd4c83e13139f50bfc446db7fa1933b79bbf",
+    "backend_module_hash_note": "Hash of the deployed backend WebAssembly module. A build from the published source can be compared against it.",
+    "module_hash_how_to_check": "Run `icp canister status <canister id> --network ic` (or look up the canister on the IC Dashboard) and compare the Module hash field.",
+    "local_build_artifacts_match_live_modules": true,
+    "controllers": {
+      "frontend": [
+        "q33el-a5iri-vminr-xdart-cpuqs-oq6ns-wnij5-yuxcv-rbmtn-qznzz-2ae",
+        "xfkrn-3vyjk-4jgvk-3uy5u-d2ioy-poyst-ggh3z-t4u3z-4j3rd-xx2lz-xae",
+        "xy6nr-u34qy-n4myh-zyybx-dwfaj-ctf2a-gnybv-3c6ma-kzgpg-6xl7v-cqe"
+      ],
+      "backend": [
+        "q33el-a5iri-vminr-xdart-cpuqs-oq6ns-wnij5-yuxcv-rbmtn-qznzz-2ae",
+        "xfkrn-3vyjk-4jgvk-3uy5u-d2ioy-poyst-ggh3z-t4u3z-4j3rd-xx2lz-xae",
+        "xy6nr-u34qy-n4myh-zyybx-dwfaj-ctf2a-gnybv-3c6ma-kzgpg-6xl7v-cqe"
+      ],
+      "note": "Any controller can upgrade the canister code, change the served site files, or change the controller list. Check the current list with `icp canister status <id> --network ic`."
+    },
+    "source_repo": "https://github.com/FatITGuy/thinfinitly",
+    "reproducible_build": {
+      "frontend": "npm ci && node scripts/build-frontend.mjs, then ICP_CLI_NETWORK=ic ICP_CLI_CID_BACKEND=5kr3z-naaaa-aaaam-qjttq-cai ICP_CLI_CID_FRONTEND=5nq5n-ayaaa-aaaam-qjtta-cai node scripts/presync-frontend.mjs. Tool versions used: esbuild 0.28.2, @dfinity/agent 3.4.3, @dfinity/auth-client 3.4.3, @dfinity/vetkeys 0.4.0 (pinned by package-lock.json).",
+      "backend": "scripts/build-backend.sh (cargo build --release --target wasm32-unknown-unknown --locked, then ic-wasm shrink and candid metadata). Not rebuilt during this review; the local cached backend artifact has the same SHA-256 as the live backend module hash."
+    },
+    "served_files_sha256": {
+      "/": "f16e1bbb99c3cc4c5ef68dbbebc5d3a0d92c24c6b9a803e17f69bee3c78488ad",
+      "/.well-known/ic-domains": "6688d677753472262d689ce168a3127ed490a6defb2adcc5b93bb7ea0124b94d",
+      "/.well-known/ii-alternative-origins": "cb5a4ce3c48d48e38700ca0f26fdd61506210a765859ed147387e039089fa64e",
+      "/.well-known/security.txt": "3990a061e2bbbed3ab17d31e575a30dd3206375ae2b0bfb73cfc5f20170dd3dc",
+      "/404.html": "9b240c0098b2109acd414e481833ee15e4390e3ded403821186c2076cada3aa9",
+      "/THREAT-MODEL.md": "81d516c172514be877f76f3a1ff6c9ca7089f312e94ebe460649e5e1e0a8482c",
+      "/app.js": "21d95862996f241efdad003e290e5743a2a4cc7e59c8a9ccbd90444fb6adf155",
+      "/app.js.LEGAL.txt": "c8e09a018d566eec50175995de78f5f4a192b779fa3d89787722e7155f4367ba",
+      "/config.js": "bb2d625f3d027e63976187acf2d18ca41c15c26058be541fb44a305703134cce",
+      "/favicon-32.png": "d1d8f744ea538b143dc19564a7a525e550bd4634b37c547d5567fb235e09f525",
+      "/favicon.ico": "ef7a71957f0f53031e80ef5c9d7b5b595db27003b1a32f1c6e865fa9eabf038d",
+      "/img/apple-touch-icon.png": "77e13849d42a33e5f506fb21c3796b454c249d1121ca8f3a81ce76aab0e2666d",
+      "/img/diceco-logo.webp": "b97548c407364ff3e1bdb918df50fce3c978bda93c35e8973d15c37ffb9253c3",
+      "/img/lock-body.webp": "df7447674e7a2314d822970e33ed46a46222f23ef97ed1d39979dcaa8a6a4c12",
+      "/img/lock-keyhole.webp": "6122e8079b0dfe9e863e0f7f7a0d217723b0f0bc4a5f8e812bc07abd2099c3f2",
+      "/img/lock-l.webp": "62d286c1678f09a41ba0b0e35e118e228a186b3e48b1ab721e157edd60d2c7a4",
+      "/img/lock-shackle.webp": "bae44f29a4675f11f20415c49a9d06972081ae799c443d91b706a1ee4f0e4911",
+      "/img/lock-y.webp": "c9a344267ffc708515401d6bcc166255afc8eaed4f96ca65742dfeb76d5e027b",
+      "/img/rod-left.webp": "b531302e85082e580fbe2074463a9367e2340898a6f9a41aa7124ffe89fbd0a1",
+      "/img/rod-right.webp": "befa2d7e63afb844b97ff82f50ee07e8d1b4f40ed46e5471a866ebf4bd3799d7",
+      "/img/signin-arrow.webp": "429bd2f59881c483177f82208c7da6c1305e70ef3548b3e31ac2554277ca0c0c",
+      "/img/tag-decrypt.webp": "a27acfcbffa6d280c304267167ad70943aa5e9707b27b139224e665ef6d908fe",
+      "/img/tag-encrypt.webp": "0933b34a55a59a5476450dca2cf1c56af0140ad0a644dbfec14e2ba2ee473b2a",
+      "/index.html": "f16e1bbb99c3cc4c5ef68dbbebc5d3a0d92c24c6b9a803e17f69bee3c78488ad",
+      "/llms.txt": "8f2e2ce4aefbdf6f36fd10b31421ea7ece73ab49411e9b231558668367e78750",
+      "/media/bg-loop.mp4": "6363ecd85d43ff9f2118115efdbe4aec4ef3c3a5168427d9c6620b4d267773ca",
+      "/media/bg-loop.webm": "36bf7b86476e0f0ad258e96d4bd72a27780c6fa67ecf0092ecd532206d04a5ec",
+      "/media/bg-poster.jpg": "292a953e49e6db971e9be86983be2c0fd21aa95fdc475992c2dbdfa8b8e16697",
+      "/styles.css": "a45c07d6ea8b3cfd37ac1a9817c253e14782cacd2052c297a0004a28c92b3b67"
+    },
+    "served_files_note": "SHA-256 of each file in this build, except /.well-known/trust.json itself (a file cannot contain its own hash). _headers and _redirects are asset canister configuration, not served files; their hashes are listed separately. Check a file with: curl -s https://thinfinitly.icp.diceco.io/app.js | sha256sum",
+    "backend_config_live": {
+      "key_name": "key_1",
+      "context": "thinfinitly-v1",
+      "daily_limit_per_user": 10,
+      "daily_limit_global": 100
+    },
+    "source_branch": "main",
+    "source_commit_note": "No commit hash is pinned here, because this file is part of the repository and cannot contain the hash of the commit that includes it. Use the commit history on the main branch.",
+    "asset_canister_config_sha256": {
+      "/_headers": "350a6abed535d3d7aa86cdbaba767d04fb1a33eaf0e7fcea3ca833b7ed4fb762",
+      "/_redirects": "64a269bbfb4ac8bf6234824241f6ddbdadfebe71ae887f3ebccda98537510161"
+    }
+  },
+  "claims": [
+    {
+      "id": "served-over-https-with-strict-csp",
+      "status": "verifiable",
+      "verifiable": true,
+      "how": "curl -sI https://thinfinitly.icp.diceco.io/ and read the Content-Security-Policy header. On 2026-12-28 it was: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self'; font-src 'self'; connect-src 'self' https://icp-api.io https://icp0.io https://*.icp0.io https://ic0.app https://*.ic0.app https://icp.net https://*.icp.net; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'. Also present: Strict-Transport-Security, X-Content-Type-Options: nosniff, Referrer-Policy, X-Frame-Options: DENY, Permissions-Policy. This build adds upgrade-insecure-requests to the CSP and Cross-Origin-Resource-Policy: same-origin (cross-origin for /.well-known/ii-alternative-origins). Those additions apply only once this build is deployed."
+    },
+    {
+      "id": "no-third-party-assets-or-analytics-in-page-code",
+      "status": "verifiable",
+      "verifiable": true,
+      "how": "Open the page with browser DevTools Network tab and load it. All scripts, styles, images, fonts and video come from the same origin. index.html has no inline scripts or inline styles and loads only config.js and app.js. styles.css uses system fonts and local images only. There is no analytics code in the served files. Note: signing in opens Internet Identity at https://id.ai in a popup, and canister calls go to the ICP API boundary nodes (https://icp-api.io), so the app is not free of outside network connections once you sign in."
+    },
+    {
+      "id": "frontend-bundle-matches-source-build",
+      "status": "verifiable",
+      "verifiable": true,
+      "how": "Build the source from https://github.com/FatITGuy/thinfinitly as described under artifacts.reproducible_build.frontend and compare SHA-256 of the built app.js and config.js with the served files and with the hashes above."
+    },
+    {
+      "id": "backend-module-matches-source-build",
+      "status": "verifiable",
+      "verifiable": true,
+      "how": "Build the published backend source and compare the resulting module hash with the live backend module hash."
+    },
+    {
+      "id": "backend-rejects-anonymous-key-requests",
+      "status": "verifiable-from-source",
+      "verifiable": true,
+      "how": "Read backend/src/lib.rs: derive_my_key calls require_signed_in(), which rejects the anonymous principal. tests/mainnet-check.mjs is a read-only check of this on mainnet."
+    },
+    {
+      "id": "backend-has-no-file-upload-method",
+      "status": "verifiable-from-source",
+      "verifiable": true,
+      "how": "Read the backend interface: `icp canister metadata 5kr3z-naaaa-aaaam-qjttq-cai candid:service --network ic` or backend/backend.did. The methods are public_key, derive_my_key, my_usage, config and stats. None accepts file contents."
+    },
+    {
+      "id": "file-encryption-aes-256-gcm",
+      "status": "verifiable-from-source",
+      "verifiable": true,
+      "how": "Read src/thin-format.js. Per file: random 32-byte salt, HKDF-SHA256 to a key-encryption key, a fresh random 256-bit data key wrapped with AES-256-GCM, metadata and 1 MiB chunks encrypted with AES-256-GCM, with additional authenticated data binding the header hash, chunk index and last-chunk flag."
+    },
+    {
+      "id": "vetkd-public-key-checked-against-mainnet-key",
+      "status": "verifiable-from-source",
+      "verifiable": true,
+      "how": "Read src/vetkey-client.js. With verifyKey true (set in the live config.js), the browser compares the backend's vetKD public key with the production master key for key_1 derived for this canister and context, and stops if they differ."
+    },
+    {
+      "id": "files-never-leave-the-device",
+      "status": "asserted",
+      "verifiable": false,
+      "evidence": "The source shows no upload path, and the backend interface has no method that accepts files. This holds only for the code actually served to your browser at the time you use it. A controller could change the served JavaScript. Compare the served file hashes with the published build before relying on this."
+    },
+    {
+      "id": "only-the-same-internet-identity-can-open-a-file",
+      "status": "asserted",
+      "verifiable": false,
+      "evidence": "The backend derives the key from the caller's principal, so through this API a user can only get their own key. A backend controller could install different code that derives keys for other principals. See known_limitations."
+    },
+    {
+      "id": "diceco-never-sees-user-files-or-keys",
+      "status": "asserted",
+      "verifiable": false,
+      "evidence": "True of the current code as written. It depends on the served frontend and backend staying as published, and on Internet Identity and the ICP vetKeys implementation."
+    }
+  ],
+  "known_limitations": [
+    "Thinfinitly has not been independently audited.",
+    "DiceCo controls both canisters through three controller principals. A controller can upgrade the backend, replace the JavaScript the browser runs, or change who the controllers are, without users being notified.",
+    "The frontend canister's module hash identifies the asset canister software, not the site files. Use the served file SHA-256 hashes to check the JavaScript.",
+    "Client-side encryption is only as trustworthy as the JavaScript the site serves at the moment of use. The browser downloads that code fresh on each visit.",
+    "A backend controller could in theory deploy code that derives and exposes a user's vetKey. There is no user passphrase mixed into the file key today (DEPLOY.md lists an optional passphrase as a possible later phase).",
+    "Decrypting needs the backend canister and the ICP vetKeys service to be reachable. If the backend runs out of cycles it freezes and stops handing out keys until it is topped up. If the backend canister is deleted or replaced, or the frontend is moved to a new canister, users get different principals or keys and existing .thin files can no longer be opened.",
+    "Keys depend on the vetKD context \"thinfinitly-v1\" and key name \"key_1\" staying unchanged.",
+    "If the user loses access to their Internet Identity, nobody can recover their .thin files.",
+    "The .thin header stores the key salt, wrapped file key and nonce prefix unencrypted, and the encrypted metadata reveals the original file name, type and size to whoever can open the file. The file size is also visible from the .thin file length.",
+    "Key requests are rate limited (10 per user per day, 100 per day overall on 2026-12-28), so heavy use or abuse can make key requests fail until the next UTC day.",
+    "The app relies on the browser's Web Crypto implementation, the Internet Identity service, and the user's device being free of malware.",
+    "Sign-in sessions last up to 8 hours, and the Internet Identity delegation is kept in browser storage by the auth client library."
+  ],
+  "attribution_policy": "Do not describe Thinfinitly as audited, independently reviewed, trustless, unbreakable, military-grade, zero-trust or 100% secure. It is unaudited, and DiceCo controls canister upgrades. Describe it as a client-side file encryption app on the Internet Computer using Internet Identity and vetKeys, operated by DiceCo Technologies, LLC.",
+  "upgrade_history": [],
+  "release_status": "Prepared in the source repository on 2026-12-28. The served file hashes below describe this build. Until this build is deployed, the live site still serves the previous build."
+}

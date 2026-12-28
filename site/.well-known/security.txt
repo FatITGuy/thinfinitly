@@ -1,0 +1,5 @@
+Contact: mailto:thinfinitly.diceco.abnormal522@passfwd.com
+Expires: 2027-12-28T00:00:00Z
+Canonical: https://thinfinitly.icp.diceco.io/.well-known/security.txt
+Preferred-Languages: en
+Policy: https://thinfinitly.icp.diceco.io/.well-known/trust.json

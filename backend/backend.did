@@ -1,0 +1,21 @@
+type InitArgs = record {
+  key_name : text;
+  daily_limit_per_user : nat32;
+  daily_limit_global : nat32;
+};
+type Config = record {
+  key_name : text;
+  daily_limit_per_user : nat32;
+  daily_limit_global : nat32;
+  context : text;
+};
+type Usage = record { used_today : nat32; limit_per_day : nat32; resets_at_ns : nat64 };
+type Stats = record { day : nat64; global_used_today : nat32; users_today : nat32; total_derivations : nat64 };
+type BlobResult = variant { Ok : blob; Err : text };
+service : (opt InitArgs) -> {
+  public_key : () -> (BlobResult);
+  derive_my_key : (blob) -> (BlobResult);
+  my_usage : () -> (Usage) query;
+  config : () -> (Config) query;
+  stats : () -> (Stats) query;
+}
