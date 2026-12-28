@@ -1,10 +1,14 @@
 // Thinfinitly frontend.
 import { HttpAgent } from "@dfinity/agent";
 import { AuthClient } from "@dfinity/auth-client";
-import { backendActor, getUserRootKey } from "./vetkey-client.js";
+import { backendActor, getUserRootKey, PRODUCTION_BACKEND_CANISTER_ID } from "./vetkey-client.js";
 import { encryptBlob, decryptBlob, lockedName, ThinError } from "./thin-format.js";
 
 const cfg = window.THIN_CONFIG || {};
+const isLocalDev = cfg.network === "local"
+  && cfg.fetchRootKey === true
+  && (window.location.hostname === "localhost" || window.location.hostname.endsWith(".localhost"));
+
 const $ = (id) => document.getElementById(id);
 const els = {
   body: document.body, lock: $("lock"), lockBtn: $("lock-button"), status: $("status"),
@@ -21,7 +25,11 @@ const els = {
 const reducedMotion = typeof window.matchMedia === "function"
   ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
   : false;
-const state = { auth: null, identity: null, principal: null, actor: null, rootKey: null, keyPromise: null, mode: "encrypt", busy: false, working: false, url: null };
+const state = {
+  auth: null, identity: null, principal: null, actor: null,
+  rootKey: null, rootKeyPrincipal: null, keyPromise: null,
+  mode: "encrypt", busy: false, working: false, url: null,
+};
 
 // ---------- status ----------
 function say(text, kind = "") {
@@ -114,8 +122,12 @@ function setBusy(b) { state.busy = b; els.lock.classList.toggle("busy", b); }
 // ---------- auth ----------
 const shortP = (p) => { const t = p.toText(); return t.length > 16 ? `${t.slice(0, 5)}…${t.slice(-3)}` : t; };
 
+function clearSessionState() {
+  state.identity = state.principal = state.actor = state.rootKey = state.rootKeyPrincipal = state.keyPromise = null;
+}
+
 async function makeAgent(identity) {
-  const agent = await HttpAgent.create({ host: cfg.host, identity, shouldFetchRootKey: !!cfg.fetchRootKey });
+  const agent = await HttpAgent.create({ host: cfg.host, identity, shouldFetchRootKey: isLocalDev });
   return agent;
 }
 
@@ -129,6 +141,40 @@ function loginOptions() {
   // otherwise the same person gets a different key (and can't open their files).
   if (cfg.derivationOrigin && window.location.origin !== cfg.derivationOrigin) o.derivationOrigin = cfg.derivationOrigin;
   return o;
+}
+
+/**
+ * Verifies the active Internet Identity session before deriving a key or encrypting/decrypting.
+ * Fails closed if browser storage cannot be read, the session expired, or the principal changed.
+ */
+async function verifyActiveSession() {
+  if (!state.auth || !state.principal) {
+    throw new Error("Your sign-in session is no longer active. Please sign in again.");
+  }
+  let authed;
+  try {
+    authed = await state.auth.isAuthenticated();
+  } catch {
+    state.rootKey = state.rootKeyPrincipal = state.keyPromise = null;
+    throw new Error("Couldn't verify your sign-in session in browser storage. Stopping for safety. Please sign in again.");
+  }
+  if (!authed) {
+    state.rootKey = state.rootKeyPrincipal = state.keyPromise = null;
+    throw new Error("Your sign-in session expired. Please sign in again.");
+  }
+  const currentPrincipal = state.auth.getIdentity().getPrincipal();
+  if (!currentPrincipal || currentPrincipal.isAnonymous()) {
+    state.rootKey = state.rootKeyPrincipal = state.keyPromise = null;
+    throw new Error("Sign-in state is invalid (anonymous identity). Stopping for safety. Please sign in again.");
+  }
+  if (currentPrincipal.toText() !== state.principal.toText()) {
+    state.rootKey = state.rootKeyPrincipal = state.keyPromise = null;
+    throw new Error("Your signed-in Internet Identity changed. Stopping so we never use the wrong key. Please refresh and sign in again.");
+  }
+  if (state.rootKey && state.rootKeyPrincipal !== state.principal.toText()) {
+    state.rootKey = state.rootKeyPrincipal = state.keyPromise = null;
+    throw new Error("Cached key did not match your signed-in identity. Stopping for safety. Please sign in again.");
+  }
 }
 
 async function signIn() {
@@ -150,15 +196,30 @@ async function signIn() {
     await new Promise((resolve, reject) => state.auth.login({ ...loginOptions(), onSuccess: resolve, onError: (e) => reject(new Error(e || "Sign-in was cancelled.")) }));
     await onSignedIn(true);
   } catch (e) {
+    clearSessionState();
     say(friendly(e, "Sign-in didn't finish. Tap the lock to try again."), "error");
   } finally { state.signingIn = false; }
 }
 
 async function onSignedIn(fetchKeyNow) {
-  state.identity = state.auth.getIdentity();
-  state.principal = state.identity.getPrincipal();
+  const identity = state.auth.getIdentity();
+  const principal = identity && identity.getPrincipal();
+  if (!principal || principal.isAnonymous()) {
+    clearSessionState();
+    throw new Error("Sign-in returned an anonymous identity. Stopping for safety.");
+  }
+  const expectedBackend = isLocalDev ? cfg.backendCanisterId : PRODUCTION_BACKEND_CANISTER_ID;
+  if (!expectedBackend || (!isLocalDev && cfg.backendCanisterId !== PRODUCTION_BACKEND_CANISTER_ID)) {
+    clearSessionState();
+    throw new Error("Unexpected key service canister ID. Stopping for safety.");
+  }
+  state.identity = identity;
+  state.principal = principal;
+  state.rootKey = null;
+  state.rootKeyPrincipal = null;
+  state.keyPromise = null;
   const agent = await makeAgent(state.identity);
-  state.actor = backendActor(agent, cfg.backendCanisterId);
+  state.actor = backendActor(agent, expectedBackend);
   els.body.classList.replace("signed-out", "signed-in");
   showArrow(false); flipAccount(true);
   els.who.textContent = shortP(state.principal); els.who.title = state.principal.toText();
@@ -171,22 +232,41 @@ async function onSignedIn(fetchKeyNow) {
 }
 
 async function ensureKey() {
-  if (state.rootKey) return state.rootKey;
+  await verifyActiveSession();
+  if (state.rootKey && state.rootKeyPrincipal === state.principal.toText()) return state.rootKey;
   if (!state.keyPromise) {
+    const boundPrincipal = state.principal;
+    const boundPrincipalText = boundPrincipal.toText();
+    const expectedBackend = isLocalDev ? cfg.backendCanisterId : PRODUCTION_BACKEND_CANISTER_ID;
     setBusy(true);
     say("Getting your personal key from The Internet Computer…");
     state.keyPromise = getUserRootKey({
-      actor: state.actor, principal: state.principal, canisterId: cfg.backendCanisterId, verifyAgainstMainnet: !!cfg.verifyKey,
-    }).then((k) => { state.rootKey = k; say("Your key is ready. Pick Encrypt or Decrypt.", "ok"); return k; })
-      .catch((e) => { state.keyPromise = null; say(friendly(e, "Couldn't get your key. Please try again."), "error"); throw e; })
-      .finally(() => setBusy(false));
+      actor: state.actor,
+      principal: boundPrincipal,
+      canisterId: expectedBackend,
+      allowUnverifiedLocal: isLocalDev,
+    }).then((k) => {
+      if (!state.principal || state.principal.toText() !== boundPrincipalText) {
+        throw new Error("Your signed-in Internet Identity changed while fetching your key. Stopping for safety.");
+      }
+      state.rootKey = k;
+      state.rootKeyPrincipal = boundPrincipalText;
+      say("Your key is ready. Pick Encrypt or Decrypt.", "ok");
+      return k;
+    }).catch((e) => {
+      state.keyPromise = null;
+      state.rootKey = null;
+      state.rootKeyPrincipal = null;
+      say(friendly(e, "Couldn't get your key. Please try again."), "error");
+      throw e;
+    }).finally(() => setBusy(false));
   }
   return state.keyPromise;
 }
 
 async function signOut() {
-  await state.auth.logout();
-  state.identity = state.principal = state.actor = state.rootKey = state.keyPromise = null;
+  try { if (state.auth) await state.auth.logout(); } catch {}
+  clearSessionState();
   closePanel();
   els.body.classList.replace("signed-in", "signed-out");
   flipAccount(false);
@@ -229,7 +309,14 @@ async function handleFile(file) {
   state.working = true;
   const enc = state.mode === "encrypt";
   let rootKey;
-  try { rootKey = await ensureKey(); } catch { state.working = false; return; }
+  try {
+    rootKey = await ensureKey();
+    await verifyActiveSession();
+  } catch (e) {
+    say(friendly(e, "Couldn't verify your sign-in session. Please sign in again."), "error");
+    state.working = false;
+    return;
+  }
   setBusy(true);
   els.drop.hidden = true; els.result.hidden = true; els.progWrap.hidden = false;
   els.progLabel.textContent = enc ? `Locking “${file.name}”…` : `Unlocking “${file.name}”…`;
@@ -272,7 +359,7 @@ function fmtSize(n) {
 function friendly(e, fallback) {
   if (e instanceof ThinError) return e.message;
   const m = String(e && e.message || "");
-  if (/limit|busy today|sign in/i.test(m) && m.length < 160) return m;
+  if (/limit|busy today|sign in|Stopping for safety|Stopping so we never|session|public key|verification|canister ID/i.test(m) && m.length < 220) return m;
   if (/cancel|UserInterrupt|closed/i.test(m)) return "Sign-in was cancelled. Tap the lock to try again.";
   console.warn(e);
   return fallback;
@@ -313,6 +400,10 @@ async function main() {
   startBackground();
   wire();
   if (!cfg.backendCanisterId) { say("Setup problem: missing backend canister id.", "error"); return; }
+  if (!isLocalDev && cfg.backendCanisterId !== PRODUCTION_BACKEND_CANISTER_ID) {
+    say("Setup problem: unexpected backend canister id. Stopping for safety.", "error");
+    return;
+  }
   // AuthClient.create() opens IndexedDB. Sandboxed or privacy-hardened browsers can block it,
   // so a failure here must not turn into an error banner on the landing page.
   try {
@@ -321,6 +412,7 @@ async function main() {
   } catch (e) {
     console.warn("AuthClient init skipped:", e);
     state.auth = null;
+    clearSessionState();
   }
 }
 

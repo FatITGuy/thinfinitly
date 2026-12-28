@@ -30,11 +30,11 @@ if (process.env.THIN_DERIVATION_ORIGIN) derivationOrigin = process.env.THIN_DERI
 const config = isLocal ? {
   network, backendCanisterId: backend, frontendCanisterId: frontend,
   host: `http://localhost:${port}`, identityProvider: `http://id.ai.localhost:${port}`,
-  canonicalOrigin: CANONICAL, customDomain: CUSTOM_DOMAIN, derivationOrigin, fetchRootKey: true, verifyKey: false,
+  canonicalOrigin: CANONICAL, customDomain: CUSTOM_DOMAIN, derivationOrigin, fetchRootKey: true,
 } : {
   network, backendCanisterId: backend, frontendCanisterId: frontend,
   host: "https://icp-api.io", identityProvider: "https://id.ai",
-  canonicalOrigin: CANONICAL, customDomain: CUSTOM_DOMAIN, derivationOrigin, fetchRootKey: false, verifyKey: true,
+  canonicalOrigin: CANONICAL, customDomain: CUSTOM_DOMAIN, derivationOrigin, fetchRootKey: false,
 };
 writeFileSync(join(dist, "config.js"), `window.THIN_CONFIG = ${JSON.stringify(config, null, 2)};\n`);
 
@@ -72,6 +72,9 @@ const headers = `/*
 
 /.well-known/ic-domains
   Cross-Origin-Resource-Policy: same-origin
+
+/redirect.js
+  Cache-Control: public, max-age=0, must-revalidate
 
 /config.js
   Cache-Control: public, max-age=0, must-revalidate
@@ -122,7 +125,8 @@ rmSync(altPath, { force: true });
 if (!isLocal && frontend) {
   mkdirSync(join(dist, ".well-known"), { recursive: true });
   // Served by the canister itself (the derivation origin). Must NOT contain the derivation origin.
-  const alt = [CUSTOM_DOMAIN, `https://${frontend}.icp.net`, `https://${frontend}.ic0.app`];
+  // The mutable DNS origin (thinfinitly.icp.diceco.io) is intentionally excluded; it redirects here.
+  const alt = [`https://${frontend}.icp.net`, `https://${frontend}.ic0.app`];
   writeFileSync(altPath, JSON.stringify({ alternativeOrigins: alt }, null, 2) + "\n");
 }
 console.log(`presync: network=${network} backend=${backend} frontend=${frontend} derivationOrigin=${derivationOrigin}`);

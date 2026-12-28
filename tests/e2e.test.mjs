@@ -47,9 +47,9 @@ assert.notEqual(idA.getPrincipal().toText(), idB.getPrincipal().toText());
 
 // 2. round-trip for user A (several sizes incl. multi-chunk)
 const t0 = Date.now();
-const keyA = await getUserRootKey({ actor: actorA, principal: idA.getPrincipal(), canisterId });
+const keyA = await getUserRootKey({ actor: actorA, principal: idA.getPrincipal(), canisterId, allowUnverifiedLocal: true });
 ok(`user A got and verified a vetKey (${Date.now() - t0} ms)`);
-const keyA2 = await getUserRootKey({ actor: actorA, principal: idA.getPrincipal(), canisterId });
+const keyA2 = await getUserRootKey({ actor: actorA, principal: idA.getPrincipal(), canisterId, allowUnverifiedLocal: true });
 const files = [
   { name: "hello.txt", type: "text/plain", data: new TextEncoder().encode("Hello from Thinfinitly! 🔒\n") },
   { name: "empty.bin", type: "", data: new Uint8Array(0) },
@@ -68,7 +68,7 @@ for (const f of files) {
 }
 
 // 3. different principal cannot decrypt
-const keyB = await getUserRootKey({ actor: actorB, principal: idB.getPrincipal(), canisterId });
+const keyB = await getUserRootKey({ actor: actorB, principal: idB.getPrincipal(), canisterId, allowUnverifiedLocal: true });
 for (const [i, thin] of lockedA.entries()) {
   await assert.rejects(decryptBlob(keyB, thin), (e) => e instanceof ThinError && e.code === "wrong-key");
 }

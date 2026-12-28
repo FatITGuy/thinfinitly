@@ -2,6 +2,6 @@ User-agent: *
 Allow: /
 
 # Machine-readable security and technical documentation
-# https://thinfinitly.icp.diceco.io/llms.txt
-# https://thinfinitly.icp.diceco.io/.well-known/trust.json
-# https://thinfinitly.icp.diceco.io/THREAT-MODEL.md
+# https://5nq5n-ayaaa-aaaam-qjtta-cai.icp0.io/llms.txt
+# https://5nq5n-ayaaa-aaaam-qjtta-cai.icp0.io/.well-known/trust.json
+# https://5nq5n-ayaaa-aaaam-qjtta-cai.icp0.io/THREAT-MODEL.md
