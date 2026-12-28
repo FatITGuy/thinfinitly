@@ -45,11 +45,11 @@
       "note": "Any controller can upgrade the canister code, change the served site files, or change the controller list. Check the current list with `icp canister status <id> --network ic`."
     },
     "source_repo": "https://github.com/FatITGuy/thinfinitly",
-    "commit": "73337caa9dfbf5c18335978de829a73c7109445a",
-    "commitUrl": "https://github.com/FatITGuy/thinfinitly/commit/73337caa9dfbf5c18335978de829a73c7109445a",
-    "releaseTag": "v1.0.1",
-    "releaseTagUrl": "https://github.com/FatITGuy/thinfinitly/tree/v1.0.1",
-    "release_pin_note": "commit is the exact source revision that generated this release's code and files (the parent commit). The annotated tag v1.0.1 points to the release commit that contains this manifest, which is one commit after commit. A file in the repository cannot contain the hash of the commit that includes it, so the manifest pins its parent and names the tag of the release commit.",
+    "commit": "1ef1937245826bd3ac3e2ed239791c2980e5fbd8",
+    "commitUrl": "https://github.com/FatITGuy/thinfinitly/commit/1ef1937245826bd3ac3e2ed239791c2980e5fbd8",
+    "releaseTag": "v1.0.2",
+    "releaseTagUrl": "https://github.com/FatITGuy/thinfinitly/tree/v1.0.2",
+    "release_pin_note": "commit is the exact source revision that generated this release's code and files (the parent commit). The annotated tag v1.0.2 points to the release commit that contains this manifest, which is one commit after commit. A file in the repository cannot contain the hash of the commit that includes it, so the manifest pins its parent and names the tag of the release commit.",
     "reproducible_build": {
       "frontend": "npm ci && node scripts/build-frontend.mjs, then ICP_CLI_NETWORK=ic ICP_CLI_CID_BACKEND=5kr3z-naaaa-aaaam-qjttq-cai ICP_CLI_CID_FRONTEND=5nq5n-ayaaa-aaaam-qjtta-cai node scripts/presync-frontend.mjs. Tool versions used: esbuild 0.28.2, @dfinity/agent 3.4.3, @dfinity/auth-client 3.4.3, @dfinity/vetkeys 0.4.0 (pinned by package-lock.json).",
       "backend": "scripts/build-backend.sh (cargo build --release --target wasm32-unknown-unknown --locked, then ic-wasm shrink and candid metadata). Not rebuilt during this review; the local cached backend artifact has the same SHA-256 as the live backend module hash."
@@ -61,7 +61,7 @@
       "/.well-known/security.txt": "3990a061e2bbbed3ab17d31e575a30dd3206375ae2b0bfb73cfc5f20170dd3dc",
       "/404.html": "9b240c0098b2109acd414e481833ee15e4390e3ded403821186c2076cada3aa9",
       "/THREAT-MODEL.md": "81d516c172514be877f76f3a1ff6c9ca7089f312e94ebe460649e5e1e0a8482c",
-      "/app.js": "21d95862996f241efdad003e290e5743a2a4cc7e59c8a9ccbd90444fb6adf155",
+      "/app.js": "933424dc18ce1c14da98c3840545090ca3de77d4c30cda68ae3f1e512361eeaf",
       "/app.js.LEGAL.txt": "c8e09a018d566eec50175995de78f5f4a192b779fa3d89787722e7155f4367ba",
       "/config.js": "bb2d625f3d027e63976187acf2d18ca41c15c26058be541fb44a305703134cce",
       "/favicon-32.png": "d1d8f744ea538b143dc19564a7a525e550bd4634b37c547d5567fb235e09f525",
@@ -79,7 +79,7 @@
       "/img/tag-decrypt.webp": "a27acfcbffa6d280c304267167ad70943aa5e9707b27b139224e665ef6d908fe",
       "/img/tag-encrypt.webp": "0933b34a55a59a5476450dca2cf1c56af0140ad0a644dbfec14e2ba2ee473b2a",
       "/index.html": "3e41de3f1c7028955b3ce4451ef1e5d9f78008035eacd1de154f8cf1ffba3002",
-      "/llms.txt": "84f424f0862f9d064dc31471c43ee5887c3099e39a63c2c78f77466e91dcc5eb",
+      "/llms.txt": "38830cf709220e6016ae3ed3e2f9053133d1a4a6fe9ec8a4d8b2bb05a486c418",
       "/media/bg-loop.mp4": "6363ecd85d43ff9f2118115efdbe4aec4ef3c3a5168427d9c6620b4d267773ca",
       "/media/bg-loop.webm": "36bf7b86476e0f0ad258e96d4bd72a27780c6fa67ecf0092ecd532206d04a5ec",
       "/media/bg-poster.jpg": "292a953e49e6db971e9be86983be2c0fd21aa95fdc475992c2dbdfa8b8e16697",
@@ -94,7 +94,7 @@
       "daily_limit_global": 100
     },
     "source_branch": "main",
-    "source_commit_note": "The pinned source revision is artifacts.commit, and the release tag is artifacts.releaseTag (v1.0.1). See artifacts.release_pin_note.",
+    "source_commit_note": "The pinned source revision is artifacts.commit, and the release tag is artifacts.releaseTag (v1.0.2). See artifacts.release_pin_note.",
     "asset_canister_config_sha256": {
       "/_headers": "bc98ab0f20fecc9a98e7a92bdeecc89fe4328da664ec6dcf43c934699a38169b",
       "/_redirects": "64a269bbfb4ac8bf6234824241f6ddbdadfebe71ae887f3ebccda98537510161"
