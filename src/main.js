@@ -18,7 +18,9 @@ const els = {
   video: $("bg-video"), account: $("account"), arrow: $("connect-arrow"),
 };
 
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const reducedMotion = typeof window.matchMedia === "function"
+  ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  : false;
 const state = { auth: null, identity: null, principal: null, actor: null, rootKey: null, keyPromise: null, mode: "encrypt", busy: false, working: false, url: null };
 
 // ---------- status ----------
@@ -28,21 +30,35 @@ function say(text, kind = "") {
 }
 
 // ---------- background video ----------
+function playVideo(v) {
+  // Minimal headless DOM engines can omit HTMLMediaElement.play, or return undefined
+  // instead of a Promise. Either case must not throw into the landing-page error banner.
+  try {
+    if (!v || typeof v.play !== "function") return;
+    const p = v.play();
+    if (p && typeof p.catch === "function") p.catch(() => {});
+  } catch {}
+}
+
 function startBackground() {
   const v = els.video;
+  if (!v) return;
   const saveData = navigator.connection && navigator.connection.saveData;
-  if (reducedMotion || saveData) { v.remove(); return; }
-  for (const [src, type] of [["media/bg-loop.webm", "video/webm"], ["media/bg-loop.mp4", "video/mp4"]]) {
-    const s = document.createElement("source"); s.src = src; s.type = type; v.appendChild(s);
-  }
-  v.preload = "auto";
-  v.load();
-  v.play().catch(() => {});
+  if (reducedMotion || saveData) { try { v.remove(); } catch {} return; }
+  try {
+    for (const [src, type] of [["media/bg-loop.webm", "video/webm"], ["media/bg-loop.mp4", "video/mp4"]]) {
+      const s = document.createElement("source"); s.src = src; s.type = type; v.appendChild(s);
+    }
+    v.preload = "auto";
+    try { if (typeof v.load === "function") v.load(); } catch {}
+    playVideo(v);
+  } catch {}
   // Easy on batteries: stop moving after 3 minutes, and pause while the tab is hidden.
-  setTimeout(() => { v.pause(); }, 180000);
+  setTimeout(() => { try { if (typeof v.pause === "function") v.pause(); } catch {} }, 180000);
   let frozen = false; setTimeout(() => { frozen = true; }, 180000);
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden) v.pause(); else if (!frozen) v.play().catch(() => {});
+    if (document.hidden) { try { if (typeof v.pause === "function") v.pause(); } catch {} }
+    else if (!frozen) playVideo(v);
   });
 }
 

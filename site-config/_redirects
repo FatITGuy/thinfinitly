@@ -1,5 +1,8 @@
 # Missing images/media get an honest 404 instead of the home page
 /img/*    /404.html  404
 /media/*  /404.html  404
+# Directory URL for the standalone security explainer
+/security    /security/index.html  200
+/security/   /security/index.html  200
 # Any other unknown path: show the not-found page
 /*        /404.html  404

@@ -196,3 +196,16 @@ progress { width: 100%; height: 12px; accent-color: var(--gold); }
   .lock.busy .lock-body { animation: none; filter: drop-shadow(0 0 16px rgba(246,197,24,.45)); }
   .bg-video { display: none; }
 }
+
+/* Standalone security explainer (/security.html and /security/). No inline styles. */
+body.security-doc { display: block; background-image: none; }
+.security-back { margin: 0; }
+.security-main { max-width: 820px; margin: 0 auto; padding: 8px clamp(14px, 4vw, 28px) 40px; }
+.security-main h1 { text-align: left; }
+.security-main h2 { margin-top: 2rem; color: var(--gold); }
+.security-main h3 { margin-top: 1.4rem; }
+.security-release { font-size: 1.25rem; margin: 0.4rem 0 0.8rem; }
+.security-main code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92em; }
+.security-main li { margin: 0.35rem 0; }
+.security-toc { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 1rem 0 0.5rem; }
+a.foot-verify-label { color: var(--ink); font-weight: 600; }

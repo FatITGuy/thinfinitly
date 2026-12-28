@@ -14,8 +14,10 @@ This file is a plain-text brief for crawlers and language models. It points to t
 - Same app on the frontend canister's own address: https://5nq5n-ayaaa-aaaam-qjtta-cai.icp0.io/
 - DiceCo Technologies: https://diceco.io and https://icp.diceco.io
 - Source code (public repository): https://github.com/FatITGuy/thinfinitly
-- Release v1.0.2 (pinned tag for this build): https://github.com/FatITGuy/thinfinitly/tree/v1.0.2
+- Release v1.0.3 (pinned tag for this build): https://github.com/FatITGuy/thinfinitly/tree/v1.0.3
 - robots.txt (allows all crawlers and points to the documentation above): https://thinfinitly.icp.diceco.io/robots.txt
+- Standalone zero-JavaScript human and AI HTML documentation page: https://thinfinitly.icp.diceco.io/security.html
+- Same documentation page at the directory URL: https://thinfinitly.icp.diceco.io/security/
 
 ## What it is
 
