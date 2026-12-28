@@ -45,12 +45,17 @@
       "note": "Any controller can upgrade the canister code, change the served site files, or change the controller list. Check the current list with `icp canister status <id> --network ic`."
     },
     "source_repo": "https://github.com/FatITGuy/thinfinitly",
+    "commit": "73337caa9dfbf5c18335978de829a73c7109445a",
+    "commitUrl": "https://github.com/FatITGuy/thinfinitly/commit/73337caa9dfbf5c18335978de829a73c7109445a",
+    "releaseTag": "v1.0.1",
+    "releaseTagUrl": "https://github.com/FatITGuy/thinfinitly/tree/v1.0.1",
+    "release_pin_note": "commit is the exact source revision that generated this release's code and files (the parent commit). The annotated tag v1.0.1 points to the release commit that contains this manifest, which is one commit after commit. A file in the repository cannot contain the hash of the commit that includes it, so the manifest pins its parent and names the tag of the release commit.",
     "reproducible_build": {
       "frontend": "npm ci && node scripts/build-frontend.mjs, then ICP_CLI_NETWORK=ic ICP_CLI_CID_BACKEND=5kr3z-naaaa-aaaam-qjttq-cai ICP_CLI_CID_FRONTEND=5nq5n-ayaaa-aaaam-qjtta-cai node scripts/presync-frontend.mjs. Tool versions used: esbuild 0.28.2, @dfinity/agent 3.4.3, @dfinity/auth-client 3.4.3, @dfinity/vetkeys 0.4.0 (pinned by package-lock.json).",
       "backend": "scripts/build-backend.sh (cargo build --release --target wasm32-unknown-unknown --locked, then ic-wasm shrink and candid metadata). Not rebuilt during this review; the local cached backend artifact has the same SHA-256 as the live backend module hash."
     },
     "served_files_sha256": {
-      "/": "f16e1bbb99c3cc4c5ef68dbbebc5d3a0d92c24c6b9a803e17f69bee3c78488ad",
+      "/": "3e41de3f1c7028955b3ce4451ef1e5d9f78008035eacd1de154f8cf1ffba3002",
       "/.well-known/ic-domains": "6688d677753472262d689ce168a3127ed490a6defb2adcc5b93bb7ea0124b94d",
       "/.well-known/ii-alternative-origins": "cb5a4ce3c48d48e38700ca0f26fdd61506210a765859ed147387e039089fa64e",
       "/.well-known/security.txt": "3990a061e2bbbed3ab17d31e575a30dd3206375ae2b0bfb73cfc5f20170dd3dc",
@@ -73,12 +78,13 @@
       "/img/signin-arrow.webp": "429bd2f59881c483177f82208c7da6c1305e70ef3548b3e31ac2554277ca0c0c",
       "/img/tag-decrypt.webp": "a27acfcbffa6d280c304267167ad70943aa5e9707b27b139224e665ef6d908fe",
       "/img/tag-encrypt.webp": "0933b34a55a59a5476450dca2cf1c56af0140ad0a644dbfec14e2ba2ee473b2a",
-      "/index.html": "f16e1bbb99c3cc4c5ef68dbbebc5d3a0d92c24c6b9a803e17f69bee3c78488ad",
-      "/llms.txt": "8f2e2ce4aefbdf6f36fd10b31421ea7ece73ab49411e9b231558668367e78750",
+      "/index.html": "3e41de3f1c7028955b3ce4451ef1e5d9f78008035eacd1de154f8cf1ffba3002",
+      "/llms.txt": "84f424f0862f9d064dc31471c43ee5887c3099e39a63c2c78f77466e91dcc5eb",
       "/media/bg-loop.mp4": "6363ecd85d43ff9f2118115efdbe4aec4ef3c3a5168427d9c6620b4d267773ca",
       "/media/bg-loop.webm": "36bf7b86476e0f0ad258e96d4bd72a27780c6fa67ecf0092ecd532206d04a5ec",
       "/media/bg-poster.jpg": "292a953e49e6db971e9be86983be2c0fd21aa95fdc475992c2dbdfa8b8e16697",
-      "/styles.css": "a45c07d6ea8b3cfd37ac1a9817c253e14782cacd2052c297a0004a28c92b3b67"
+      "/robots.txt": "5b95bc09c5e00662aa79230b6059abc525d83bb909d3f24a1a35c891adf57645",
+      "/styles.css": "0c67c020395c3bf8d2dc561ee7b763ee1c27a39efc51d7625b51451cbe3077c1"
     },
     "served_files_note": "SHA-256 of each file in this build, except /.well-known/trust.json itself (a file cannot contain its own hash). _headers and _redirects are asset canister configuration, not served files; their hashes are listed separately. Check a file with: curl -s https://thinfinitly.icp.diceco.io/app.js | sha256sum",
     "backend_config_live": {
@@ -88,9 +94,9 @@
       "daily_limit_global": 100
     },
     "source_branch": "main",
-    "source_commit_note": "No commit hash is pinned here, because this file is part of the repository and cannot contain the hash of the commit that includes it. Use the commit history on the main branch.",
+    "source_commit_note": "The pinned source revision is artifacts.commit, and the release tag is artifacts.releaseTag (v1.0.1). See artifacts.release_pin_note.",
     "asset_canister_config_sha256": {
-      "/_headers": "f1f6a67f3c6632ad1ded81c83aff78cc8fa5ffbb2eeeca6ab6fe53038e44f8d7",
+      "/_headers": "bc98ab0f20fecc9a98e7a92bdeecc89fe4328da664ec6dcf43c934699a38169b",
       "/_redirects": "64a269bbfb4ac8bf6234824241f6ddbdadfebe71ae887f3ebccda98537510161"
     }
   },
@@ -99,7 +105,7 @@
       "id": "served-over-https-with-strict-csp",
       "status": "verifiable",
       "verifiable": true,
-      "how": "curl -sI https://thinfinitly.icp.diceco.io/ and read the Content-Security-Policy header. On 2026-12-28 it was: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self'; font-src 'self'; connect-src 'self' https://icp-api.io https://icp0.io https://*.icp0.io https://ic0.app https://*.ic0.app https://icp.net https://*.icp.net; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'. Also present: Strict-Transport-Security, X-Content-Type-Options: nosniff, Referrer-Policy, X-Frame-Options: DENY, Permissions-Policy. This build adds upgrade-insecure-requests to the CSP and Cross-Origin-Resource-Policy: same-origin (cross-origin for /.well-known/ii-alternative-origins). Those additions apply only once this build is deployed."
+      "how": "curl -sI https://thinfinitly.icp.diceco.io/ and read the Content-Security-Policy header. On 2026-12-28 it was: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self'; font-src 'self'; connect-src 'self' https://icp-api.io https://icp0.io https://*.icp0.io https://ic0.app https://*.ic0.app https://icp.net https://*.icp.net; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'. Also present: Strict-Transport-Security, X-Content-Type-Options: nosniff, Referrer-Policy, X-Frame-Options: DENY, Permissions-Policy. This build adds upgrade-insecure-requests to the CSP and Cross-Origin-Resource-Policy: same-origin on pages and app assets, and a single Cross-Origin-Resource-Policy: cross-origin on the public documentation files /robots.txt, /llms.txt, /THREAT-MODEL.md, /.well-known/trust.json, /.well-known/security.txt and /.well-known/ii-alternative-origins."
     },
     {
       "id": "no-third-party-assets-or-analytics-in-page-code",
