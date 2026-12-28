@@ -117,6 +117,17 @@ function loginOptions() {
 
 async function signIn() {
   if (state.signingIn || state.principal) return;
+  if (!state.auth) {
+    // Startup could not open browser storage (IndexedDB blocked or unavailable). Try once more on demand.
+    try {
+      state.auth = await AuthClient.create({ idleOptions: { disableIdle: true } });
+    } catch (e) {
+      console.warn("AuthClient init skipped:", e);
+      state.auth = null;
+      say("Browser storage is blocked, so sign-in cannot start. Enable site storage and try again.", "error");
+      return;
+    }
+  }
   state.signingIn = true;
   say("Opening Internet Identity…");
   try {
@@ -286,8 +297,15 @@ async function main() {
   startBackground();
   wire();
   if (!cfg.backendCanisterId) { say("Setup problem: missing backend canister id.", "error"); return; }
-  state.auth = await AuthClient.create({ idleOptions: { disableIdle: true } });
-  if (await state.auth.isAuthenticated()) await onSignedIn(false);
+  // AuthClient.create() opens IndexedDB. Sandboxed or privacy-hardened browsers can block it,
+  // so a failure here must not turn into an error banner on the landing page.
+  try {
+    state.auth = await AuthClient.create({ idleOptions: { disableIdle: true } });
+    if (await state.auth.isAuthenticated()) await onSignedIn(false);
+  } catch (e) {
+    console.warn("AuthClient init skipped:", e);
+    state.auth = null;
+  }
 }
 
 main().catch((e) => { console.error(e); say("Something went wrong loading Thinfinitly. Please refresh.", "error"); });
