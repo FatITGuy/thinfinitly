@@ -45,21 +45,21 @@
       "note": "Any controller can upgrade the canister code, change the served site files, or change the controller list. Check the current list with `icp canister status <id> --network ic`."
     },
     "source_repo": "https://github.com/FatITGuy/thinfinitly",
-    "commit": "3188edc8d41edf82514dfc240ea1e54eb40cdee9",
-    "commitUrl": "https://github.com/FatITGuy/thinfinitly/commit/3188edc8d41edf82514dfc240ea1e54eb40cdee9",
-    "releaseTag": "v1.1.0",
-    "releaseTagUrl": "https://github.com/FatITGuy/thinfinitly/tree/v1.1.0",
-    "release_pin_note": "commit is the exact source revision that generated this release's code and files (the parent commit). The annotated tag v1.1.0 points to the release commit that contains this manifest, which is one commit after commit. A file in the repository cannot contain the hash of the commit that includes it, so the manifest pins its parent and names the tag of the release commit.",
+    "commit": "bb0f9fa71a4fde5a4755a234bd06d5a5c9d6577a",
+    "commitUrl": "https://github.com/FatITGuy/thinfinitly/commit/bb0f9fa71a4fde5a4755a234bd06d5a5c9d6577a",
+    "releaseTag": "v1.1.1",
+    "releaseTagUrl": "https://github.com/FatITGuy/thinfinitly/tree/v1.1.1",
+    "release_pin_note": "commit is the exact source revision that generated this release's code and files (the parent commit). The annotated tag v1.1.1 points to the release commit that contains this manifest, which is one commit after commit. A file in the repository cannot contain the hash of the commit that includes it, so the manifest pins its parent and names the tag of the release commit.",
     "reproducible_build": {
       "frontend": "npm ci && node scripts/build-frontend.mjs, then ICP_CLI_NETWORK=ic ICP_CLI_CID_BACKEND=5kr3z-naaaa-aaaam-qjttq-cai ICP_CLI_CID_FRONTEND=5nq5n-ayaaa-aaaam-qjtta-cai node scripts/presync-frontend.mjs. Tool versions used: esbuild 0.28.2, @dfinity/agent 3.4.3, @dfinity/auth-client 3.4.3, @dfinity/vetkeys 0.4.0 (pinned by package-lock.json).",
       "backend": "scripts/build-backend.sh (cargo build --release --target wasm32-unknown-unknown --locked, then ic-wasm shrink and candid metadata). Not rebuilt during this review; the local cached backend artifact has the same SHA-256 as the live backend module hash."
     },
     "served_files_sha256": {
       "/.well-known/ic-domains": "6688d677753472262d689ce168a3127ed490a6defb2adcc5b93bb7ea0124b94d",
-      "/.well-known/ii-alternative-origins": "ff6fb42b90f0e15c11e60d1f6d606364e5bd85445d45ad3c85aee18fed613dfc",
-      "/.well-known/security.txt": "1fb5a579375526af425289d52c4f8ab7ceccc5b6bb60270d757720028acffd23",
-      "/404.html": "8ca615ac372388136cd12f0138c605477156d813ab25fa778a57145db87a3669",
-      "/THREAT-MODEL.md": "547ec6ca7733f6e950dcd6121a810bbaf177b1fe744fef29c9518c39b66463ca",
+      "/.well-known/ii-alternative-origins": "cb5a4ce3c48d48e38700ca0f26fdd61506210a765859ed147387e039089fa64e",
+      "/.well-known/security.txt": "3990a061e2bbbed3ab17d31e575a30dd3206375ae2b0bfb73cfc5f20170dd3dc",
+      "/404.html": "9b240c0098b2109acd414e481833ee15e4390e3ded403821186c2076cada3aa9",
+      "/THREAT-MODEL.md": "81d516c172514be877f76f3a1ff6c9ca7089f312e94ebe460649e5e1e0a8482c",
       "/app.js": "66617acceb615b2616fb34cc525761b3f3c397ef2727bd3bb475405baacdc650",
       "/app.js.LEGAL.txt": "c8e09a018d566eec50175995de78f5f4a192b779fa3d89787722e7155f4367ba",
       "/config.js": "0d04c21756c0550b896991361780e44c7dbe5cc07c7e13860febd114584ef851",
@@ -77,15 +77,14 @@
       "/img/signin-arrow.webp": "429bd2f59881c483177f82208c7da6c1305e70ef3548b3e31ac2554277ca0c0c",
       "/img/tag-decrypt.webp": "a27acfcbffa6d280c304267167ad70943aa5e9707b27b139224e665ef6d908fe",
       "/img/tag-encrypt.webp": "0933b34a55a59a5476450dca2cf1c56af0140ad0a644dbfec14e2ba2ee473b2a",
-      "/index.html": "00eda43efaa0414d697492a3550789d977ba866a5c4dfa96979fee82533134e2",
-      "/llms.txt": "ed7e922a0846b83b2b1ecacde6261913a37c22b915979efc7ae89a718d96642c",
+      "/index.html": "571bbe6d8c3d9a4d4af8635842999f9166bf33946c32dc7780add2eca0b5e526",
+      "/llms.txt": "3eabc6a19787056041fbc14bf8930a9ae3e3dc5c3e456b10ec527a53334019b5",
       "/media/bg-loop.mp4": "6363ecd85d43ff9f2118115efdbe4aec4ef3c3a5168427d9c6620b4d267773ca",
       "/media/bg-loop.webm": "36bf7b86476e0f0ad258e96d4bd72a27780c6fa67ecf0092ecd532206d04a5ec",
       "/media/bg-poster.jpg": "292a953e49e6db971e9be86983be2c0fd21aa95fdc475992c2dbdfa8b8e16697",
-      "/redirect.js": "75dc4f271649f8b888d044b1e852dd7f43af9b2bab80896a0306133656cd4ab1",
-      "/robots.txt": "997e6e6d7f74250489d64bfb9fc5cc5bc076e7751f8a2214f2a21ea45ed88110",
-      "/security/index.html": "2b8cad36f5e95baf7d6e93040ac8824aa61ff9bff7f3f6c9f99eeafba8a0dc83",
-      "/security.html": "2b8cad36f5e95baf7d6e93040ac8824aa61ff9bff7f3f6c9f99eeafba8a0dc83",
+      "/robots.txt": "5b95bc09c5e00662aa79230b6059abc525d83bb909d3f24a1a35c891adf57645",
+      "/security.html": "10c39cd89dece5b319921e3559959474bd33a0970a14251968b07df08e4ba2e9",
+      "/security/index.html": "10c39cd89dece5b319921e3559959474bd33a0970a14251968b07df08e4ba2e9",
       "/styles.css": "d07b2ef7be29c5a52422b27763a526695cce14937ea6465b14960a879e640dcf"
     },
     "served_files_note": "SHA-256 of each file in this build, except /.well-known/trust.json itself (a file cannot contain its own hash). _headers and _redirects are asset canister configuration, not served files; their hashes are listed separately. Check a file with: curl -s https://thinfinitly.icp.diceco.io/app.js | sha256sum",
@@ -96,9 +95,9 @@
       "daily_limit_global": 100
     },
     "source_branch": "main",
-    "source_commit_note": "The pinned source revision is artifacts.commit, and the release tag is artifacts.releaseTag (v1.1.0). See artifacts.release_pin_note.",
+    "source_commit_note": "The pinned source revision is artifacts.commit, and the release tag is artifacts.releaseTag (v1.1.1). See artifacts.release_pin_note.",
     "asset_canister_config_sha256": {
-      "/_headers": "0a29b84fecd2c818934376a3751a84db22d85810a9b9c151debbb0c20ab4dd21",
+      "/_headers": "bc98ab0f20fecc9a98e7a92bdeecc89fe4328da664ec6dcf43c934699a38169b",
       "/_redirects": "2038da55ceb0a70e9819b799f485a568f12340cda7819bd8cf8dbf8aeda45534"
     }
   },
