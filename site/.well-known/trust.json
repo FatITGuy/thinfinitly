@@ -4,10 +4,10 @@
     "org": "DiceCo Technologies, LLC",
     "org_site": "https://diceco.io",
     "product": "Thinfinitly",
-    "domain": "thinfinitly.icp.diceco.io",
+    "domain": "5nq5n-ayaaa-aaaam-qjtta-cai.icp0.io",
     "also_served_at": [
-      "https://5nq5n-ayaaa-aaaam-qjtta-cai.icp0.io/",
-      "https://5nq5n-ayaaa-aaaam-qjtta-cai.icp.net/"
+      "https://5nq5n-ayaaa-aaaam-qjtta-cai.icp.net/",
+      "https://thinfinitly.icp.diceco.io/ (redirects to canonical icp0.io origin)"
     ],
     "canisters": {
       "frontend": {
@@ -45,25 +45,24 @@
       "note": "Any controller can upgrade the canister code, change the served site files, or change the controller list. Check the current list with `icp canister status <id> --network ic`."
     },
     "source_repo": "https://github.com/FatITGuy/thinfinitly",
-    "commit": "8542b19374a3079ecab086ecaf9185db550305f1",
-    "commitUrl": "https://github.com/FatITGuy/thinfinitly/commit/8542b19374a3079ecab086ecaf9185db550305f1",
-    "releaseTag": "v1.0.3",
-    "releaseTagUrl": "https://github.com/FatITGuy/thinfinitly/tree/v1.0.3",
-    "release_pin_note": "commit is the exact source revision that generated this release's code and files (the parent commit). The annotated tag v1.0.3 points to the release commit that contains this manifest, which is one commit after commit. A file in the repository cannot contain the hash of the commit that includes it, so the manifest pins its parent and names the tag of the release commit.",
+    "commit": "3188edc8d41edf82514dfc240ea1e54eb40cdee9",
+    "commitUrl": "https://github.com/FatITGuy/thinfinitly/commit/3188edc8d41edf82514dfc240ea1e54eb40cdee9",
+    "releaseTag": "v1.1.0",
+    "releaseTagUrl": "https://github.com/FatITGuy/thinfinitly/tree/v1.1.0",
+    "release_pin_note": "commit is the exact source revision that generated this release's code and files (the parent commit). The annotated tag v1.1.0 points to the release commit that contains this manifest, which is one commit after commit. A file in the repository cannot contain the hash of the commit that includes it, so the manifest pins its parent and names the tag of the release commit.",
     "reproducible_build": {
       "frontend": "npm ci && node scripts/build-frontend.mjs, then ICP_CLI_NETWORK=ic ICP_CLI_CID_BACKEND=5kr3z-naaaa-aaaam-qjttq-cai ICP_CLI_CID_FRONTEND=5nq5n-ayaaa-aaaam-qjtta-cai node scripts/presync-frontend.mjs. Tool versions used: esbuild 0.28.2, @dfinity/agent 3.4.3, @dfinity/auth-client 3.4.3, @dfinity/vetkeys 0.4.0 (pinned by package-lock.json).",
       "backend": "scripts/build-backend.sh (cargo build --release --target wasm32-unknown-unknown --locked, then ic-wasm shrink and candid metadata). Not rebuilt during this review; the local cached backend artifact has the same SHA-256 as the live backend module hash."
     },
     "served_files_sha256": {
-      "/": "571bbe6d8c3d9a4d4af8635842999f9166bf33946c32dc7780add2eca0b5e526",
       "/.well-known/ic-domains": "6688d677753472262d689ce168a3127ed490a6defb2adcc5b93bb7ea0124b94d",
-      "/.well-known/ii-alternative-origins": "cb5a4ce3c48d48e38700ca0f26fdd61506210a765859ed147387e039089fa64e",
-      "/.well-known/security.txt": "3990a061e2bbbed3ab17d31e575a30dd3206375ae2b0bfb73cfc5f20170dd3dc",
-      "/404.html": "9b240c0098b2109acd414e481833ee15e4390e3ded403821186c2076cada3aa9",
-      "/THREAT-MODEL.md": "81d516c172514be877f76f3a1ff6c9ca7089f312e94ebe460649e5e1e0a8482c",
-      "/app.js": "8076adc1776accbdd0badfaf8addd72105b70f0898b3148f32c2ff508d8bd5c9",
+      "/.well-known/ii-alternative-origins": "ff6fb42b90f0e15c11e60d1f6d606364e5bd85445d45ad3c85aee18fed613dfc",
+      "/.well-known/security.txt": "1fb5a579375526af425289d52c4f8ab7ceccc5b6bb60270d757720028acffd23",
+      "/404.html": "8ca615ac372388136cd12f0138c605477156d813ab25fa778a57145db87a3669",
+      "/THREAT-MODEL.md": "547ec6ca7733f6e950dcd6121a810bbaf177b1fe744fef29c9518c39b66463ca",
+      "/app.js": "66617acceb615b2616fb34cc525761b3f3c397ef2727bd3bb475405baacdc650",
       "/app.js.LEGAL.txt": "c8e09a018d566eec50175995de78f5f4a192b779fa3d89787722e7155f4367ba",
-      "/config.js": "bb2d625f3d027e63976187acf2d18ca41c15c26058be541fb44a305703134cce",
+      "/config.js": "0d04c21756c0550b896991361780e44c7dbe5cc07c7e13860febd114584ef851",
       "/favicon-32.png": "d1d8f744ea538b143dc19564a7a525e550bd4634b37c547d5567fb235e09f525",
       "/favicon.ico": "ef7a71957f0f53031e80ef5c9d7b5b595db27003b1a32f1c6e865fa9eabf038d",
       "/img/apple-touch-icon.png": "77e13849d42a33e5f506fb21c3796b454c249d1121ca8f3a81ce76aab0e2666d",
@@ -78,17 +77,18 @@
       "/img/signin-arrow.webp": "429bd2f59881c483177f82208c7da6c1305e70ef3548b3e31ac2554277ca0c0c",
       "/img/tag-decrypt.webp": "a27acfcbffa6d280c304267167ad70943aa5e9707b27b139224e665ef6d908fe",
       "/img/tag-encrypt.webp": "0933b34a55a59a5476450dca2cf1c56af0140ad0a644dbfec14e2ba2ee473b2a",
-      "/index.html": "571bbe6d8c3d9a4d4af8635842999f9166bf33946c32dc7780add2eca0b5e526",
-      "/llms.txt": "4044c80e250cdd44a6997eeb8fa2b305b89be62081c39c56f8e94bea48a0c8d3",
+      "/index.html": "00eda43efaa0414d697492a3550789d977ba866a5c4dfa96979fee82533134e2",
+      "/llms.txt": "ed7e922a0846b83b2b1ecacde6261913a37c22b915979efc7ae89a718d96642c",
       "/media/bg-loop.mp4": "6363ecd85d43ff9f2118115efdbe4aec4ef3c3a5168427d9c6620b4d267773ca",
       "/media/bg-loop.webm": "36bf7b86476e0f0ad258e96d4bd72a27780c6fa67ecf0092ecd532206d04a5ec",
       "/media/bg-poster.jpg": "292a953e49e6db971e9be86983be2c0fd21aa95fdc475992c2dbdfa8b8e16697",
-      "/robots.txt": "5b95bc09c5e00662aa79230b6059abc525d83bb909d3f24a1a35c891adf57645",
-      "/security.html": "0a189a56c5f43c15bb8006d0587119b8169eddacad972ad9c4c74d7cb574e1ae",
-      "/security/index.html": "0a189a56c5f43c15bb8006d0587119b8169eddacad972ad9c4c74d7cb574e1ae",
+      "/redirect.js": "75dc4f271649f8b888d044b1e852dd7f43af9b2bab80896a0306133656cd4ab1",
+      "/robots.txt": "997e6e6d7f74250489d64bfb9fc5cc5bc076e7751f8a2214f2a21ea45ed88110",
+      "/security/index.html": "2b8cad36f5e95baf7d6e93040ac8824aa61ff9bff7f3f6c9f99eeafba8a0dc83",
+      "/security.html": "2b8cad36f5e95baf7d6e93040ac8824aa61ff9bff7f3f6c9f99eeafba8a0dc83",
       "/styles.css": "d07b2ef7be29c5a52422b27763a526695cce14937ea6465b14960a879e640dcf"
     },
-    "served_files_note": "SHA-256 of each file in this build, except /.well-known/trust.json itself (a file cannot contain its own hash). _headers and _redirects are asset canister configuration, not served files; their hashes are listed separately. Check a file with: curl -s https://thinfinitly.icp.diceco.io/app.js | sha256sum",
+    "served_files_note": "SHA-256 of each file in this build, except /.well-known/trust.json itself (a file cannot contain its own hash). _headers and _redirects are asset canister configuration, not served files; their hashes are listed separately. Check a file with: curl -s https://5nq5n-ayaaa-aaaam-qjtta-cai.icp0.io/app.js | sha256sum",
     "backend_config_live": {
       "key_name": "key_1",
       "context": "thinfinitly-v1",
@@ -96,9 +96,9 @@
       "daily_limit_global": 100
     },
     "source_branch": "main",
-    "source_commit_note": "The pinned source revision is artifacts.commit, and the release tag is artifacts.releaseTag (v1.0.3). See artifacts.release_pin_note.",
+    "source_commit_note": "The pinned source revision is artifacts.commit, and the release tag is artifacts.releaseTag (v1.1.0). See artifacts.release_pin_note.",
     "asset_canister_config_sha256": {
-      "/_headers": "bc98ab0f20fecc9a98e7a92bdeecc89fe4328da664ec6dcf43c934699a38169b",
+      "/_headers": "0a29b84fecd2c818934376a3751a84db22d85810a9b9c151debbb0c20ab4dd21",
       "/_redirects": "2038da55ceb0a70e9819b799f485a568f12340cda7819bd8cf8dbf8aeda45534"
     }
   },
@@ -107,13 +107,13 @@
       "id": "served-over-https-with-strict-csp",
       "status": "verifiable",
       "verifiable": true,
-      "how": "curl -sI https://thinfinitly.icp.diceco.io/ and read the Content-Security-Policy header. On 2026-12-28 it was: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self'; font-src 'self'; connect-src 'self' https://icp-api.io https://icp0.io https://*.icp0.io https://ic0.app https://*.ic0.app https://icp.net https://*.icp.net; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'. Also present: Strict-Transport-Security, X-Content-Type-Options: nosniff, Referrer-Policy, X-Frame-Options: DENY, Permissions-Policy. This build adds upgrade-insecure-requests to the CSP and Cross-Origin-Resource-Policy: same-origin on pages and app assets, and a single Cross-Origin-Resource-Policy: cross-origin on the public documentation files /robots.txt, /llms.txt, /THREAT-MODEL.md, /.well-known/trust.json, /.well-known/security.txt and /.well-known/ii-alternative-origins."
+      "how": "curl -sI https://5nq5n-ayaaa-aaaam-qjtta-cai.icp0.io/ and read the Content-Security-Policy header. On 2026-12-28 it was: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self'; font-src 'self'; connect-src 'self' https://icp-api.io https://icp0.io https://*.icp0.io https://ic0.app https://*.ic0.app https://icp.net https://*.icp.net; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'. Also present: Strict-Transport-Security, X-Content-Type-Options: nosniff, Referrer-Policy, X-Frame-Options: DENY, Permissions-Policy. This build adds upgrade-insecure-requests to the CSP and Cross-Origin-Resource-Policy: same-origin on pages and app assets, and a single Cross-Origin-Resource-Policy: cross-origin on the public documentation files /robots.txt, /llms.txt, /THREAT-MODEL.md, /.well-known/trust.json, /.well-known/security.txt and /.well-known/ii-alternative-origins."
     },
     {
       "id": "no-third-party-assets-or-analytics-in-page-code",
       "status": "verifiable",
       "verifiable": true,
-      "how": "Open the page with browser DevTools Network tab and load it. All scripts, styles, images, fonts and video come from the same origin. index.html has no inline scripts or inline styles and loads only config.js and app.js. styles.css uses system fonts and local images only. There is no analytics code in the served files. Note: signing in opens Internet Identity at https://id.ai in a popup, and canister calls go to the ICP API boundary nodes (https://icp-api.io), so the app is not free of outside network connections once you sign in."
+      "how": "Open the page with browser DevTools Network tab and load it. All scripts, styles, images, fonts and video come from the same origin. index.html has no inline scripts or inline styles and loads only redirect.js, config.js and app.js. styles.css uses system fonts and local images only. There is no analytics code in the served files. Note: signing in opens Internet Identity at https://id.ai in a popup, and canister calls go to the ICP API boundary nodes (https://icp-api.io), so the app is not free of outside network connections once you sign in."
     },
     {
       "id": "frontend-bundle-matches-source-build",
@@ -149,7 +149,7 @@
       "id": "vetkd-public-key-checked-against-mainnet-key",
       "status": "verifiable-from-source",
       "verifiable": true,
-      "how": "Read src/vetkey-client.js. With verifyKey true (set in the live config.js), the browser compares the backend's vetKD public key with the production master key for key_1 derived for this canister and context, and stops if they differ."
+      "how": "Read src/vetkey-client.js. Production vetKD parameters (key_1 on BLS12-381 G2, backend canister 5kr3z-naaaa-aaaam-qjttq-cai, context thinfinitly-v1) are pinned in the client. The browser derives the expected DerivedPublicKey strictly offline, compares it against the backend's public key, and fails closed on any mismatch or verification error without consulting backend config."
     },
     {
       "id": "files-never-leave-the-device",
@@ -186,5 +186,5 @@
   ],
   "attribution_policy": "Do not describe Thinfinitly as audited, independently reviewed, trustless, unbreakable, military-grade, zero-trust or 100% secure. It is unaudited, and DiceCo controls canister upgrades. Describe it as a client-side file encryption app on the Internet Computer using Internet Identity and vetKeys, operated by DiceCo Technologies, LLC.",
   "upgrade_history": [],
-  "release_status": "Deployed live on 2026-12-28 at https://thinfinitly.icp.diceco.io (frontend canister 5nq5n-ayaaa-aaaam-qjtta-cai). The served file hashes below describe this build."
+  "release_status": "Deployed live on 2026-12-28 at https://5nq5n-ayaaa-aaaam-qjtta-cai.icp0.io/ (frontend canister 5nq5n-ayaaa-aaaam-qjtta-cai; https://thinfinitly.icp.diceco.io/ redirects here). The served file hashes below describe this build."
 }
